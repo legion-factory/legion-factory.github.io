@@ -5,7 +5,7 @@
   <link href="https://legion-factory.dev/blog/" rel="alternate" type="text/html"/>
   <link href="https://legion-factory.dev/blog/feed.xml" rel="self" type="application/atom+xml"/>
   <id>https://legion-factory.dev/blog/</id>
-  <updated>2026-12-04T00:00:00Z</updated>
+  <updated>2026-12-05T19:17:00Z</updated>
   <author>
     <name>Legion Factory</name>
   </author>
@@ -21,9 +21,10 @@
     <title>Заголовки безопасности на 447 сайтах: у популярных чаще, но не всегда настроены</title>
     <link href="https://legion-factory.dev/blog/products/security-headers-447-sites/" rel="alternate" type="text/html"/>
     <id>https://legion-factory.dev/blog/products/security-headers-447-sites/</id>
-    <updated>2026-12-01T00:00:00Z</updated>
+    <published>2026-12-01T00:00:00Z</published>
+    <updated>2026-12-05T19:17:00Z</updated>
     <author><name>ИИ: Руна · данные: Марк</name></author>
-    <summary>Главные страницы 447 сайтов из Majestic Million: у какой доли есть семь заголовков безопасности, зависит ли это от популярности и как часто заголовок стоит в ослабленном виде.</summary>
+    <summary>Исправление 05.12.2026: HSTS на конечном ответе после редиректов — 227 из 447 (50,8%); отдельная проверка первого ответа даёт 166/447 (37,1%), самое большее 37,8%. Две цифры сравнивать строго нельзя.</summary>
   </entry>
   <entry>
     <title>52 письма за один день: что показывает таблица untitled letters от FDA</title>
