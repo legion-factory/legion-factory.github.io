@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On-Device Text Shortcuts — privacy policy / политика конфиденциальности</title>
+  <meta name="description" content="Privacy policy for the On-Device Text Shortcuts Chrome extension. Data stays in chrome.storage.local. Nothing is sent to a server.">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d5deea;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #2f6fad;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header, main, footer { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+    header {
+      padding-top: 2rem;
+    }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 0.4rem; }
+    h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+    p, li { margin: 0.4rem 0; }
+    ul { padding-left: 1.2rem; }
+    a { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    .lede, .meta { color: var(--muted); }
+    nav { margin: 1rem 0 0; }
+    nav a {
+      display: inline-block;
+      margin-right: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.25rem 1.25rem 1.25rem;
+      margin: 1rem 0;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>On-Device Text Shortcuts</h1>
+    <p class="lede">Политика конфиденциальности / Privacy policy. Версия расширения 0.1.1. Обновлено 19 октября 2026.</p>
+    <nav>
+      <a href="#ru">Русский</a>
+      <a href="#en">English</a>
+    </nav>
+  </header>
+  <main>
+    <article id="ru" lang="ru">
+      <h2>Политика конфиденциальности</h2>
+      <p>On-Device Text Shortcuts — расширение Chrome, которое заменяет введённый вами ярлык на более длинный текст. Этот текст описывает версию 0.1.1 и совпадает с пакетом расширения.</p>
+
+      <h2>Какие данные хранятся на устройстве</h2>
+      <p>Сниппеты и настройки лежат в <code>chrome.storage.local</code> на вашем компьютере. Расширение не использует <code>chrome.storage.sync</code> и не копирует эти ключи через синхронизацию Chrome. Они не загружаются на сервер и не отправляются разработчику. Аккаунта нет.</p>
+      <p>Два ключа:</p>
+      <ul>
+        <li><code>snippets</code> — список объектов <code>{ id, trigger, expansion }</code>. <code>trigger</code> — ярлык. <code>expansion</code> — текст, который его заменяет. В тексте может быть метка <code>{{cursor}}</code> для каретки.</li>
+        <li><code>settings</code> — <code>enabled</code> (вкл/выкл), <code>useAllowList</code>, <code>allowList</code> (имена хостов), <code>blockList</code> (имена хостов).</li>
+      </ul>
+      <p>При первом запуске, если ключа ещё нет, расширение записывает его локально. Примеры сниппетов вымышленные: подпись «John Doe», почтовый адрес, <code>john.doe@example.com</code>, телефон с кодом <code>+1</code> и короткий текст после встречи. Настройки по умолчанию: раскрытие включено, режим allow-list выключен, оба списка пустые. Примеры можно изменить или удалить во всплывающем окне. Никуда они не отправляются.</p>
+      <p>Удаление расширения или очистка его данных на <code>chrome://extensions</code> стирает это хранилище. Удаление сниппета в popup удаляет этот сниппет.</p>
+
+      <h2>Что обрабатывается на открытых страницах</h2>
+      <p>Content script встраивается в открытые сайты, включая iframe и <code>about:blank</code>, чтобы ярлык раскрывался при наборе. В манифесте указано <code>&lt;all_urls&gt;</code>. Записи <code>host_permissions</code> нет, и расширение не скачивает содержимое страниц.</p>
+      <p>Скрипт:</p>
+      <ul>
+        <li>Не раскрывает ярлыки, пока первое чтение локального хранилища не прошло успешно. Если это первое чтение не удалось, раскрытие остаётся выключенным. Если сбой случился позже, остаются последние сниппеты и настройки, уже прочитанные на устройстве.</li>
+        <li>Определяет сайт по hostname фрейма. <code>about:blank</code>, <code>about:srcdoc</code>, <code>blob:</code> и песочница берутся от сайта, который их встроил. Если сайт определить нельзя, раскрытия нет. Исключение — локальная страница <code>file:</code>: она зависит только от общего выключателя.</li>
+        <li>Не читает текст поля, если для этой страницы раскрытие выключено: расширение выключено, хост не в allow-list или хост в block-list. Пустой allow-list не раскрывает нигде.</li>
+        <li>Не читает поля паролей. Это <code>type="password"</code>, поля с autocomplete <code>current-password</code>, <code>new-password</code> или <code>one-time-code</code>, а также поля, закрытые CSS text-security. Скрытые, только для чтения, отключённые и поля с <code>aria-readonly</code> / <code>aria-disabled</code> тоже пропускаются.</li>
+        <li>На разрешённой странице после Space, Enter или <code>. , ; : ! ?</code> без Ctrl, Alt и Command смотрит ярлык непосредственно перед кареткой. Журнал нажатий не ведётся, стенограмма страницы не сохраняется, содержимое поля никуда не отправляется.</li>
+        <li>Если ярлык совпал в input или textarea, читает значение этого поля, чтобы заменить ярлык. У Chrome нет чтения части однострочного значения. Копия не сохраняется.</li>
+        <li>В contenteditable читает хвостовой токен (он может быть разрезан inline-тегами) и не обходит остальной документ.</li>
+        <li>Заменяет ярлык локально обычным текстом, не HTML и не скриптом.</li>
+        <li>Сравнивает hostname со списками в памяти. Историю посещений не хранит. Имя хоста сохраняется, только если вы сами вписали его в allow-list или block-list.</li>
+      </ul>
+      <p>Текст, нарисованный на canvas (например Google Docs), и поля внутри закрытого shadow root этому content script недоступны: они не раскрываются и их текст не читается.</p>
+
+      <h2>Какие файлы расширения может запросить страница</h2>
+      <p>Собранный пакет объявляет два собственных файла скриптов как <code>web_accessible_resources</code> для <code>&lt;all_urls&gt;</code>: собранную логику раскрытия и content script. Загрузчик импортирует их из пакета расширения. Это код программы. Сниппетов и настроек в этих файлах нет. Прочитать <code>chrome.storage</code> через них страница не может. Расширение эти файлы никуда не отправляет.</p>
+
+      <h2>Разрешения</h2>
+      <ul>
+        <li><strong>storage</strong> — хранить сниппеты и настройки на устройстве (только <code>chrome.storage.local</code>).</li>
+        <li><strong>contextMenus</strong> — один пункт «On-Device Text Shortcuts Options» на иконке расширения. Он открывает страницу настроек и не читает страницу или выделение.</li>
+        <li><strong>Content script на всех сайтах</strong> — единственная функция: раскрыть ярлык в поле, где вы печатаете. Отдельного host permission нет, содержимое страниц по сети не запрашивается.</li>
+      </ul>
+
+      <h2>Чего расширение не делает</h2>
+      <ul>
+        <li>Нет аккаунтов, аналитики, рекламы и отчётов о сбоях.</li>
+        <li>Нет удалённого кода.</li>
+        <li>Нет продажи и передачи данных: разработчик их не получает.</li>
+      </ul>
+      <p>Ошибка чтения хранилища пишется в локальную консоль браузера через <code>console.error</code>. Наружу она не уходит.</p>
+
+      <h2>Контакт</h2>
+      <p>Вопросы о конфиденциальности — на адрес, опубликованный в карточке этого расширения в Chrome Web Store.</p>
+    </article>
+
+    <article id="en" lang="en">
+      <h2>Privacy policy</h2>
+      <p>On-Device Text Shortcuts is a Chrome extension that replaces a shortcut you define with longer text. This policy describes version 0.1.1 and matches the package.</p>
+
+      <h2>Data stored on your device</h2>
+      <p>Snippets and settings are stored in <code>chrome.storage.local</code> on your computer. The extension does not use <code>chrome.storage.sync</code>, so it does not copy these keys through Chrome Sync. They are not uploaded and are not sent to the developer. There is no account.</p>
+      <p>Two keys:</p>
+      <ul>
+        <li><code>snippets</code>: list of <code>{ id, trigger, expansion }</code>. <code>trigger</code> is the shortcut. <code>expansion</code> is the text that replaces it. The expansion may contain a <code>{{cursor}}</code> marker for the caret.</li>
+        <li><code>settings</code>: <code>enabled</code> (on/off), <code>useAllowList</code>, <code>allowList</code> (hostnames), <code>blockList</code> (hostnames).</li>
+      </ul>
+      <p>On first run, if a key is missing, the extension writes it locally. The sample snippets are fictional: a signature for "John Doe", a street address, <code>john.doe@example.com</code>, a <code>+1</code> phone number, and a meeting follow-up. Default settings are expansion on, allow-list mode off, and both lists empty. You can edit or delete the samples in the popup. They are not sent anywhere.</p>
+      <p>Uninstalling the extension, or clearing its data in <code>chrome://extensions</code>, removes this storage. Deleting a snippet in the popup deletes that snippet.</p>
+
+      <h2>Data processed on pages you visit</h2>
+      <p>The extension injects a content script on sites you open, including iframes and <code>about:blank</code>, so a shortcut can expand while you type. The manifest match is <code>&lt;all_urls&gt;</code>. There is no <code>host_permissions</code> entry, and the extension does not fetch page contents.</p>
+      <p>The script:</p>
+      <ul>
+        <li>Does not expand until the first successful read of local storage. If that first read fails, expansion stays off. If a later read fails, it keeps the last snippets and settings already loaded on the device.</li>
+        <li>Decides the site from the frame's hostname. <code>about:blank</code>, <code>about:srcdoc</code>, <code>blob:</code>, and sandboxed frames use the site that embedded them. If the site cannot be determined, there is no expansion, except a local <code>file:</code> page, which follows only the global on/off switch.</li>
+        <li>Does not read the field text when expansion is off for that page: the extension is disabled, the host is not on your allow list, or the host is on your block list. An empty allow list expands nowhere.</li>
+        <li>Does not read password fields. That includes <code>type="password"</code>, fields marked <code>current-password</code>, <code>new-password</code>, or <code>one-time-code</code>, and fields masked with CSS text security. Hidden, read-only, disabled, and <code>aria-readonly</code> / <code>aria-disabled</code> fields are skipped.</li>
+        <li>On an allowed page, after you press Space, Enter, or <code>. , ; : ! ?</code> without Ctrl, Alt, or Command, looks at the shortcut immediately before the caret. It does not keep a transcript, does not log keystrokes, and does not send the field contents anywhere.</li>
+        <li>When a shortcut matches in an input or textarea, reads that field's value in order to replace the shortcut. Chrome has no way to read only part of a single-line value. The extension does not keep a copy.</li>
+        <li>On a contenteditable field, reads the trailing token (inline tags can split it) and does not walk the rest of the document.</li>
+        <li>Replaces the shortcut locally with plain text, not HTML and not a script.</li>
+        <li>Compares the hostname to your lists in memory. It does not store a browsing history. A hostname is saved only if you type it into an allow or block list.</li>
+      </ul>
+      <p>Text drawn on a canvas (for example Google Docs) and fields inside a closed shadow root are not readable by this content script, so they are not expanded and their text is not read.</p>
+
+      <h2>Extension files a page can request</h2>
+      <p>The built package lists two of its own script files as <code>web_accessible_resources</code> for <code>&lt;all_urls&gt;</code>: the bundled expansion logic and the content script. The loader imports those files from the extension package. They are program code. They do not contain your snippets or settings. A page cannot read <code>chrome.storage</code> through them. The extension does not upload those files.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>Storage</strong> — save snippets and settings on your device (<code>chrome.storage.local</code> only).</li>
+        <li><strong>Context menus</strong> — add a "On-Device Text Shortcuts Options" item on the toolbar icon. It opens the options page and does not read the page or the selection.</li>
+        <li><strong>Content script on all sites</strong> — expand shortcuts in the fields where you type. The extension does not request host permissions and does not fetch page contents from the network.</li>
+      </ul>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No accounts, analytics, ads, or crash reporting</li>
+        <li>No remote code</li>
+        <li>No sale or transfer of data, because the developer never receives it</li>
+      </ul>
+      <p>Errors from a failed storage read are written to the local browser console with <code>console.error</code>. They are not sent anywhere.</p>
+
+      <h2>Contact</h2>
+      <p>Privacy questions go to the address published on the Chrome Web Store listing for this extension.</p>
+    </article>
+  </main>
+  <footer>
+    <p>Эта страница самодостаточна: шрифты, скрипты и картинки с других сайтов не загружаются, cookie не ставятся. Её можно отдать с любого HTTPS-хостинга как один файл.</p>
+    <p>This page is self-contained. It loads no third-party fonts, scripts, or images, and it sets no cookies. Host this single file at any HTTPS URL.</p>
+  </footer>
+</body>
+</html>
