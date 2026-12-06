@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP Redirect Path Toolbar — privacy policy</title>
+  <meta name="description" content="Privacy policy for the HTTP Redirect Path Toolbar Chrome extension. Redirect chains stay in browser session storage. Nothing is sent to a server.">
+  <style>
+    :root {
+      color-scheme: light;
+      --text: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d5deea;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #2f6fad;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header, main, footer { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
+    header {
+      padding-top: 2rem;
+    }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 0.4rem; }
+    h2 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+    p, li { margin: 0.4rem 0; }
+    ul { padding-left: 1.2rem; }
+    a { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+    .lede, .meta { color: var(--muted); }
+    nav { margin: 1rem 0 0; }
+    nav a {
+      display: inline-block;
+      margin-right: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.25rem 1.25rem 1.25rem;
+      margin: 1rem 0;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding-bottom: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTTP Redirect Path Toolbar</h1>
+    <p class="lede">Privacy policy. Extension version 0.1.1. Updated 6 December 2026.</p>
+  </header>
+  <main>
+    <article lang="en">
+      <p>HTTP Redirect Path Toolbar is a Chrome extension that shows the HTTP redirect chain of the page in a tab, with the real status code of each hop. This policy describes version 0.1.1 and matches the package.</p>
+      <h2>What the extension records</h2>
+      <p>For every top-level page navigation (main frame, http and https only) in any tab, the extension keeps the chain of URLs the navigation passed through and the HTTP status code of each hop, plus a timestamp. It does not look at frames, images, scripts or XHR requests. It does not read page content, forms, cookies or request and response headers other than the status code and the redirect target.</p>
+      <p>URLs are stored as Chrome reports them for the request, including the query string, up to 4096 characters per URL. A chain holds at most 30 hops. The extension keeps chains for at most 100 tabs and drops the oldest first. A tab&#x27;s chain is removed when the tab closes or when you press Clear in the popup.</p>
+      <h2>Where the data lives</h2>
+      <p>Chains are stored only in <code>chrome.storage.session</code>. That storage lives in the browser&#x27;s memory: it survives a restart of the extension&#x27;s service worker, is cleared when the browser closes, and is not synced through Chrome Sync. Nothing is written to disk by the extension, and nothing is sent to the developer or any server.</p>
+      <h2>Permissions</h2>
+      <ul>
+      <li><code>webRequest</code> and the host permissions <code>http://*/*</code> and <code>https://*/*</code>: observe main-frame requests and redirects so each hop and its status code can be recorded while the navigation happens, before you click the icon. The extension only reads; it does not block, change or redirect any request.</li>
+      <li><code>storage</code>: keep the chains in <code>chrome.storage.session</code> for this browser session.</li>
+      <li><code>activeTab</code>: the popup asks which tab is active to show that tab&#x27;s chain.</li>
+      </ul>
+      <p>The extension has no <code>scripting</code> permission and injects nothing into pages.</p>
+      <h2>What the extension does not do</h2>
+      <ul>
+      <li>No accounts, analytics, advertising or crash reports.</li>
+      <li>No remote code. All code is in the package.</li>
+      <li>No sale or transfer of data. The developer does not receive any data.</li>
+      </ul>
+      <p>Errors are written to the browser&#x27;s local console and do not leave the device.</p>
+      <h2>Contact</h2>
+      <p>Questions about privacy: use the contact published on the extension&#x27;s Chrome Web Store page.</p>
+    </article>
+  </main>
+</body>
+</html>
