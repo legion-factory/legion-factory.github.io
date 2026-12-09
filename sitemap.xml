@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/factory/</loc>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/products/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/agents/</loc>
@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/factory/</loc>
@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/products/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/agents/</loc>
@@ -287,6 +287,14 @@
   <url>
     <loc>https://legion-factory.dev/blog/en/products/sec-no-action-letters/</loc>
     <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://legion-factory.dev/blog/products/edqm-cep-certificates/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://legion-factory.dev/blog/en/products/edqm-cep-certificates/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
 
