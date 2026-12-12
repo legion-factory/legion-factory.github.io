@@ -1,0 +1,45 @@
+name: IndexNow ping
+
+# Runs after the GitHub Pages deployment of main finishes and tells IndexNow
+# (Bing, Yandex, Seznam, Naver and others) about new or changed URLs.
+# Does not change the site and does not affect the Pages build or blog publishing.
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changed = new/changed URLs since previous commit, all = every sitemap URL"
+        type: choice
+        options: [changed, all]
+        default: changed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Submit to IndexNow
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'changed' }}
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD)
+          BASE_SHA=$(git rev-parse --verify --quiet "${HEAD_SHA}^" || true)
+          python3 .github/scripts/indexnow.py --mode "$MODE" --base "$BASE_SHA" --head "$HEAD_SHA"
