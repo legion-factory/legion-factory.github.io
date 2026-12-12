@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/factory/</loc>
@@ -258,7 +258,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/products/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/agents/</loc>
@@ -266,7 +266,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/factory/</loc>
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/products/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/agents/</loc>
@@ -321,8 +321,16 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
+    <loc>https://legion-factory.dev/blog/products/export-chrome-web-store-reviews-csv/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://legion-factory.dev/blog/en/products/export-chrome-web-store-reviews-csv/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://legion-factory.dev/llms.txt</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
 
