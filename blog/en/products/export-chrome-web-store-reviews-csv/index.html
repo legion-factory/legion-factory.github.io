@@ -42,7 +42,7 @@
       "name": "How do I get only the low-rated reviews?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Set the order reviewSort = lowest, which puts the worst reviews first, and cap the rating with maxRating. In our example maxRating = 2, and all 9 reviews in the output had one star."
+        "text": "Set the order reviewSort = lowest, which puts the worst reviews first, and cap the rating with maxRating. In our example maxRating = 2, and all 9 reviews in the output had one star. An example of such a run is on the page 1-star reviews of a Chrome extension."
       }
     },
     {
@@ -138,7 +138,7 @@
 <h3>What is in the CSV?</h3>
 <p>Rows of two types, told apart by the type field. An extension row holds the extension's details: rating, rating count, rating split by stars, users, version, dates and permissions. A review row holds one review: stars, text, date, the extension version, helpful votes and the developer's reply, if there is one.</p>
 <h3>How do I get only the low-rated reviews?</h3>
-<p>Set the order reviewSort = lowest, which puts the worst reviews first, and cap the rating with maxRating. In our example maxRating = 2, and all 9 reviews in the output had one star.</p>
+<p>Set the order reviewSort = lowest, which puts the worst reviews first, and cap the rating with maxRating. In our example maxRating = 2, and all 9 reviews in the output had one star. An example of such a run is on the page <a href="https://legion-factory.dev/actors/chrome-extension-one-star-reviews/">1-star reviews of a Chrome extension</a>.</p>
 <h3>Can I export reviews of several extensions at once?</h3>
 <p>Yes. The extensions field accepts several ids or URLs, and instead of them or alongside them you can give keywords: the actor then takes the top extensions from the store search for each keyword.</p>
 <h3>Do I need a proxy or a login?</h3>
@@ -147,7 +147,7 @@
 <p>Only reviews with text appear in the output; ratings without text do not. Also, users is the rounded number the store shows.</p>
 
 <h2>How to reproduce</h2>
-<p>Open <a href="https://apify.com/viktorov_aa/chrome-web-store-reviews?utm_source=legion-factory.dev&amp;utm_medium=blog&amp;utm_campaign=export-chrome-web-store-reviews-csv">Chrome Web Store reviews in the Apify Store</a>, put the extension id or its page URL in the extensions field, choose the review order, add a star or date filter if you need one, and run it. Download the result as CSV. To repeat the example from this article, use the input shown above.</p>
+<p>Open <a href="https://apify.com/viktorov_aa/chrome-web-store-reviews?utm_source=legion-factory.dev&amp;utm_medium=blog&amp;utm_campaign=export-chrome-web-store-reviews-csv">Chrome Web Store reviews in the Apify Store</a>, put the extension id or its page URL in the extensions field, choose the review order, add a star or date filter if you need one, and run it. Download the result as CSV. To repeat the example from this article, use the input shown above. A ready-made example of the same run, with the input and part of the output, is on the page <a href="https://legion-factory.dev/actors/chrome-extension-one-star-reviews/">1-star reviews of a Chrome extension</a>.</p>
 <p>We maintain this actor, and you are free to weigh that when reading.</p>
 </div>
 
