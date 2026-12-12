@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://legion-factory.dev/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/privacy.html</loc>
@@ -30,7 +30,15 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/save-tabs/privacy.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://legion-factory.dev/http-redirect-path-toolbar/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://legion-factory.dev/on-device-text-shortcuts/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/themes/</loc>
@@ -242,7 +250,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/factory/</loc>
@@ -250,7 +258,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/products/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/agents/</loc>
@@ -258,7 +266,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/factory/</loc>
@@ -266,7 +274,7 @@
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/products/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://legion-factory.dev/blog/en/agents/</loc>
