@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Look up company registration numbers and status in six European registers — Legion Labs</title><meta name="description" content="Look up companies by registry id in the free official registers of France, Norway, Finland, Czechia, Poland and Latvia, and export name, status, legal form and registration date."><link rel="canonical" href="https://legion-factory.dev/actors/eu-company-registration-status-lookup/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css"><script>(function(){var t;try{t=localStorage.getItem("legion-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script><script src="/assets/theme.js" defer></script></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/logo.svg" alt="Legion Labs logo">Legion Labs</a>
+<nav><a href="/#products">Products</a><a href="/actors/">Actors</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a></nav><button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+<main class="w">
+<p class="prompt">$ legion actor eu-company-registration-status-lookup</p><h1>How do I check a company’s registration number and status in several European registers?</h1><p class="lead">Give the actor a list of registry ids with a country prefix, for example NO:923609016 or FR:552100554, and it looks each one up in the free official register of that country: France, Norway, Finland, Czechia, Poland or Latvia. Each company comes back as one row with its name, registration number, status, legal form, registration date, address and activity code. In a run on 12 December 2026 with 11 ids of large companies, all 11 were found: 10 were active, and 1, PEUGEOT SA (France, SIREN 552100554), was inactive with the register’s status “Ceased” and a closing date of 16 January 2021.</p>
+<p><a class="install" href="https://apify.com/viktorov_aa/eu-open-company-registries?utm_source=legion-factory.github.io&amp;utm_medium=product_page&amp;utm_campaign=eu-company-registration-status-lookup">Open the eu-open-company-registries actor in the Apify Store</a></p>
+<div class="price"><b>Price:</b> $1.50 per 1,000 company rows. Error rows are not charged. Actor start is $0.00005.</div>
+<h2>Input for this example</h2><pre><code>{
+  &quot;companyIds&quot;: [
+    &quot;NO:923609016&quot;,
+    &quot;FI:0112038-9&quot;,
+    &quot;CZ:00177041&quot;,
+    &quot;FR:855200887&quot;,
+    &quot;PL:0000019193&quot;,
+    &quot;LV:40003245752&quot;,
+    &quot;FR:552100554&quot;,
+    &quot;FI:1927400-1&quot;,
+    &quot;CZ:45274649&quot;,
+    &quot;LV:40003032949&quot;,
+    &quot;NO:982463718&quot;
+  ],
+  &quot;maxResultsPerQuery&quot;: 10,
+  &quot;activeOnly&quot;: false,
+  &quot;includeSoleTraders&quot;: false,
+  &quot;maxRows&quot;: 25,
+  &quot;secondsBetweenRequests&quot;: 1,
+  &quot;proxyConfiguration&quot;: {
+    &quot;useApifyProxy&quot;: false
+  }
+}</code></pre>
+<h2>Sample output</h2><div class="tbl-wrap"><table class="sample"><thead><tr><th>country</th><th>registryId</th><th>name</th><th>status</th><th>statusDetail</th><th>legalForm</th><th>registrationDate</th></tr></thead><tbody><tr><td>NO</td><td>923609016</td><td>EQUINOR ASA</td><td>active</td><td>Registered</td><td>Allmennaksjeselskap</td><td>1972-09-18</td></tr><tr><td>FI</td><td>0112038-9</td><td>Nokia Oyj</td><td>active</td><td>Registered</td><td>Public limited company</td><td>1978-03-15</td></tr><tr><td>CZ</td><td>00177041</td><td>Škoda Auto a.s.</td><td>active</td><td>Registered (commercial register)</td><td>Akciová společnost (a.s.)</td><td>1990-11-20</td></tr><tr><td>FR</td><td>855200887</td><td>COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)</td><td>active</td><td>Active</td><td>Société en commandite par actions</td><td>1955-01-01</td></tr><tr><td>PL</td><td>0000019193</td><td>POLSKIE KOLEJE PAŃSTWOWE SPÓŁKA AKCYJNA</td><td>active</td><td>Registered (entrepreneurs register)</td><td>SPÓŁKA AKCYJNA</td><td>2001-06-11</td></tr><tr><td>LV</td><td>40003245752</td><td>Air Baltic Corporation AS</td><td>active</td><td>Registered</td><td>Akciju sabiedrība</td><td>1995-02-08</td></tr><tr><td>FR</td><td>552100554</td><td>PEUGEOT SA</td><td>inactive</td><td>Ceased</td><td>SA à directoire</td><td>1955-01-01</td></tr><tr><td>FI</td><td>1927400-1</td><td>KONE Oyj</td><td>active</td><td>Registered</td><td>Public limited company</td><td>2004-11-01</td></tr><tr><td>CZ</td><td>45274649</td><td>ČEZ, a. s.</td><td>active</td><td>Registered (commercial register)</td><td>Akciová společnost (a.s.)</td><td>1992-05-06</td></tr><tr><td>LV</td><td>40003032949</td><td>Akciju sabiedrība &quot;Latvenergo&quot;</td><td>active</td><td>Registered</td><td>Akciju sabiedrība</td><td>1991-10-08</td></tr><tr><td>NO</td><td>982463718</td><td>TELENOR ASA</td><td>active</td><td>Registered</td><td>Allmennaksjeselskap</td><td>2000-07-21</td></tr></tbody></table></div>
+<p class="muted">Sample from a real run of this example on 12 December 2026: 11 companies, no error rows. The sample holds only company records, with no officers or other people. A VAT id is included when the register publishes one: 6 of the 11 rows have it, because the Finnish and Latvian registers do not publish VAT ids in these interfaces.</p>
+<h2>What this example does not do</h2><p>This example looks companies up by registry id. The actor can also search by company name in every country except Poland, whose register only supports lookup by KRS number. Sole traders are left out by default because they are natural persons. The status is what the register shows on the day of the run; it is not a credit or solvency check.</p>
+<p><a href="/actors/">All Apify actors</a> · <a href="/#products">All products</a></p>
+</main>
+<footer><div class="w">© 2026 Legion Labs · Yerevan, Armenia · <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a><br><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></div></footer>
+</body></html>
