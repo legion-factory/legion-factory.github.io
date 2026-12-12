@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Get a Shopify app’s rating, pricing plans and latest reviews — Legion Labs</title><meta name="description" content="Export a Shopify App Store listing with its rating, review count, pricing plans and categories, followed by its newest reviews."><link rel="canonical" href="https://legion-factory.dev/actors/shopify-app-reviews-and-pricing/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css"><script>(function(){var t;try{t=localStorage.getItem("legion-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script><script src="/assets/theme.js" defer></script></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/logo.svg" alt="Legion Labs logo">Legion Labs</a>
+<nav><a href="/#products">Products</a><a href="/actors/">Actors</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a></nav><button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+<main class="w">
+<p class="prompt">$ legion actor shopify-app-reviews-and-pricing</p><h1>What do merchants say about a Shopify app, and what does it cost?</h1><p class="lead">Read the app listing and its newest reviews together. The Shopify App Store actor returns one app row with the rating, review count, plans and categories, then the reviews. In a run on 12 December 2026 for Judge.me Product Reviews App, the listing showed a rating of 5 from 51,410 reviews, the plans “Forever Free: Free” and “Awesome: $15 per month”, and a 15-day free trial.</p>
+<p><a class="install" href="https://apify.com/viktorov_aa/shopify-app-store?utm_source=legion-factory.github.io&amp;utm_medium=product_page&amp;utm_campaign=shopify-app-reviews-and-pricing">Open the shopify-app-store actor in the Apify Store</a></p>
+<div class="price"><b>Price:</b> $0.50 per 1,000 reviews, plus $0.0015 per app row and $0.001 per ranking row. Actor start is $0.00005.</div>
+<h2>Input for this example</h2><pre><code>{
+  &quot;apps&quot;: [
+    &quot;judgeme&quot;
+  ],
+  &quot;maxReviewsPerApp&quot;: 4,
+  &quot;maxRows&quot;: 5
+}</code></pre>
+<h2>Sample output</h2>
+<p><b>App row</b></p>
+<div class="tbl-wrap"><table class="sample"><thead><tr><th>name</th><th>developer</th><th>rating</th><th>reviewCount</th><th>pricingSummary</th><th>builtForShopify</th><th>launchedDate</th></tr></thead><tbody><tr><td>Judge.me Product Reviews App</td><td>Judge.me</td><td>5</td><td>51,410</td><td>Free plan available. Free trial available.</td><td>True</td><td>2015-06-25</td></tr></tbody></table></div>
+<p><b>Newest review rows</b></p>
+<div class="tbl-wrap"><table class="sample"><thead><tr><th>rating</th><th>date</th><th>storeCountry</th><th>usageDuration</th><th>body</th></tr></thead><tbody><tr><td>5</td><td>2026-12-12</td><td>France</td><td></td><td>(no text)</td></tr><tr><td>5</td><td>2026-12-12</td><td>Guatemala</td><td>About 20 hours using the app</td><td>It is amazing i love it</td></tr><tr><td>5</td><td>2026-12-12</td><td>Greece</td><td>6 months using the app</td><td>problem solved!</td></tr><tr><td>5</td><td>2026-12-12</td><td>Canada</td><td>Almost 7 years using the app</td><td>Well made, pulls reviews from my Etsy shop and sorts them correctly. Staff is very helpful and works quickly.</td></tr></tbody></table></div>
+<p class="muted">Sample from a real run of this example on 12 December 2026. Store names are left out of this page. Reviews are shown newest first.</p>
+<h2>What this example does not do</h2><p>This example reads one app and a few of its newest reviews; it does not read category rankings. Some reviews have no text, and the body is then empty.</p>
+<h2>Related examples</h2><p><a href="/actors/shopify-store-product-prices/">Export product prices from a Shopify store</a></p>
+<p><a href="/actors/">All Apify actors</a> · <a href="/#products">All products</a></p>
+</main>
+<footer><div class="w">© 2026 Legion Labs · Yerevan, Armenia · <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a><br><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></div></footer>
+</body></html>

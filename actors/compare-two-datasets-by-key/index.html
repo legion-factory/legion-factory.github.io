@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare two datasets by key and list added, removed and changed rows — Legion Labs</title><meta name="description" content="Compare two Apify datasets or CSV files by a key field such as sku, and get the rows that were added, removed or changed, with old and new values."><link rel="canonical" href="https://legion-factory.dev/actors/compare-two-datasets-by-key/"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css"><script>(function(){var t;try{t=localStorage.getItem("legion-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})()</script><script src="/assets/theme.js" defer></script></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/assets/logo.svg" alt="Legion Labs logo">Legion Labs</a>
+<nav><a href="/#products">Products</a><a href="/actors/">Actors</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a></nav><button type="button" class="theme-toggle" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></div></header>
+<main class="w">
+<p class="prompt">$ legion actor compare-two-datasets-by-key</p><h1>How do I find what changed between two versions of a dataset?</h1><p class="lead">Compare them by a key field. Dataset Diff matches rows of the old and new dataset by the key (here sku) and returns one row per added, removed or changed item, with the fields that changed and their old and new values. In a run on the two public sample product datasets, matched by sku, it found 2 changed rows (a price went from 12 to 9.99, and one product came back in stock), 1 added row and 1 removed row.</p>
+<p><a class="install" href="https://apify.com/viktorov_aa/dataset-diff?utm_source=legion-factory.github.io&amp;utm_medium=product_page&amp;utm_campaign=compare-two-datasets-by-key">Open the dataset-diff actor in the Apify Store</a></p>
+<div class="price"><b>Price:</b> $1.00 per 1,000 diff rows, plus $0.001 per started 1,000 input rows compared. Unchanged rows are free unless you ask for them. Actor start is $0.00005.</div>
+<h2>Input for this example</h2><pre><code>{
+  &quot;oldDatasetId&quot;: &quot;psKrn1hbkj42LFx4E&quot;,
+  &quot;newDatasetId&quot;: &quot;ujS5qS4U9n1aeJzHs&quot;,
+  &quot;keyFields&quot;: [
+    &quot;sku&quot;
+  ],
+  &quot;ignoreFields&quot;: [
+    &quot;scrapedAt&quot;
+  ],
+  &quot;maxRows&quot;: 10
+}</code></pre>
+<h2>Sample output</h2>
+<div class="tbl-wrap"><table class="sample"><thead><tr><th>changeType</th><th>key</th><th>changedFields</th><th>summary</th></tr></thead><tbody><tr><td>changed</td><td>MUG-RED</td><td>price</td><td>MUG-RED changed: price: 12 -&gt; 9.99</td></tr><tr><td>changed</td><td>TEA-GR</td><td>inStock</td><td>TEA-GR changed: inStock: false -&gt; true</td></tr><tr><td>added</td><td>KET-GLS</td><td></td><td>KET-GLS added</td></tr><tr><td>removed</td><td>KET-STL</td><td></td><td>KET-STL removed</td></tr></tbody></table></div>
+<p class="muted">Sample from a real run on 12 December 2026 against the two public sample datasets that the actor prefills (psKrn1hbkj42LFx4E and ujS5qS4U9n1aeJzHs). The scrapedAt field is ignored, so a new timestamp alone is not counted as a change.</p>
+<h2>What this example does not do</h2><p>Rows are matched only by the key you choose; if the key is missing or duplicated, the comparison is not reliable. It compares values as stored and does not judge whether a change matters.</p>
+<p><a href="/actors/">All Apify actors</a> · <a href="/#products">All products</a></p>
+</main>
+<footer><div class="w">© 2026 Legion Labs · Yerevan, Armenia · <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a><br><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></div></footer>
+</body></html>
