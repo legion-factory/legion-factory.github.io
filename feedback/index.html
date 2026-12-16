@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Feedback — Legion Labs</title>
+<link rel="icon" href="/favicon.png">
+<!-- Submit target. Empty = backend not connected yet: the form falls back to a pre-filled e-mail. -->
+<script src="config.js"></script>
+<style>
+  :root, :root[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #2E3440; --surface: #3B4252; --surface2: #434C5E; --line: #4C566A;
+    --text: #ECEFF4; --muted: #D8DEE9; --accent: #88C0D0; --accent-ink: #2E3440;
+    --ok: #A3BE8C; --err: #BF616A; --err-text: #EBC0C4;
+  }
+  :root[data-theme=light] {
+    color-scheme: light;
+    --bg: #ECEFF4; --surface: #FFFFFF; --surface2: #E5E9F0; --line: #D8DEE9;
+    --text: #2E3440; --muted: #4C566A; --accent: #5E81AC; --accent-ink: #FFFFFF;
+    --ok: #4F7A3A; --err: #BF616A; --err-text: #A03A44;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header { display: flex; align-items: center; gap: 10px; padding: 16px 20px; }
+  header .logo { width: 28px; height: 28px; border-radius: 7px; }
+  header .brand { font: 700 17px ui-monospace, Menlo, Consolas, monospace; }
+  header .tools { margin-left: auto; display: flex; gap: 8px; }
+  .tool { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 8px;
+    border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+    font: 600 12px ui-monospace, Menlo, Consolas, monospace; }
+  .tool:hover { background: var(--surface); color: var(--text); }
+  :root[data-theme=dark] .icon-sun { display: block; } :root[data-theme=dark] .icon-moon { display: none; }
+  :root[data-theme=light] .icon-sun { display: none; } :root[data-theme=light] .icon-moon { display: block; }
+  main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 26px 22px; }
+  .product { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .product img { width: 32px; height: 32px; border-radius: 8px; }
+  .stars-given { color: #EBCB8B; letter-spacing: 2px; margin-left: auto; font-size: 18px; }
+  h1 { font-size: 24px; line-height: 1.3; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  fieldset { border: 0; margin: 0 0 18px; padding: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+  .reason { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line);
+    border-radius: 10px; margin-bottom: 8px; cursor: pointer; background: transparent; transition: background .12s, border-color .12s; }
+  .reason:hover { background: var(--surface2); }
+  .reason:has(input:checked) { border-color: var(--accent); background: var(--surface2); }
+  .reason input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+  label.field { display: block; font-weight: 600; margin: 0 0 6px; }
+  .opt { font-weight: 400; color: var(--muted); font-size: 14px; }
+  textarea, input[type=email] { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  textarea { min-height: 96px; resize: vertical; }
+  .group { margin-bottom: 16px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+  button.send { font-family: inherit; font-size: 16px; font-weight: 600; color: var(--accent-ink); background: var(--accent);
+    border: 0; border-radius: 10px; padding: 11px 22px; cursor: pointer; }
+  button.send:hover { filter: brightness(1.07); }
+  button.send:disabled { opacity: .6; cursor: default; }
+  .status { margin: 14px 0 0; font-size: 15px; }
+  .status.err { color: var(--err-text); }
+  .status a { color: var(--accent); }
+  .privacy { color: var(--muted); font-size: 13px; margin: 18px 0 0; }
+  .privacy a { color: var(--accent); }
+  .thanks { text-align: center; padding: 30px 10px; }
+  .thanks .check { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+    background: var(--surface2); color: var(--ok); }
+  .thanks h1 { margin-bottom: 8px; }
+  .thanks p { color: var(--muted); margin: 0; }
+  footer { text-align: center; padding: 18px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { .card { padding: 20px 16px 18px; } h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="/assets/logo.svg" alt="">
+  <span class="brand">Legion Labs</span>
+  <div class="tools">
+    <button type="button" class="tool" id="langBtn" aria-label="Language">EN</button>
+    <button type="button" class="tool" id="themeBtn" aria-label="Theme">
+      <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="card" id="formCard">
+    <div class="product" id="productRow" hidden>
+      <img id="productIcon" alt="" hidden>
+      <span id="productName"></span>
+      <span class="stars-given" id="starsGiven" hidden></span>
+    </div>
+    <h1 id="heading"></h1>
+    <p class="lead" id="lead"></p>
+
+    <form id="form" novalidate>
+      <fieldset>
+        <legend id="reasonsLegend"></legend>
+        <div id="reasons"></div>
+      </fieldset>
+
+      <div class="group">
+        <label class="field" for="message"><span id="messageLabel"></span> <span class="opt" id="optional1"></span></label>
+        <textarea id="message" name="message" maxlength="2000"></textarea>
+      </div>
+
+      <div class="group">
+        <label class="field" for="email"><span id="emailLabel"></span> <span class="opt" id="optional2"></span></label>
+        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" inputmode="email">
+        <p class="hint" id="emailHint"></p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="send" id="sendBtn"></button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="privacy" id="privacy"></p>
+  </div>
+
+  <div class="card thanks" id="thanksCard" hidden tabindex="-1">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h1 id="thanksTitle"></h1>
+    <p id="thanksText"></p>
+  </div>
+</main>
+
+<footer><a href="https://legion-factory.dev/">by Legion Labs</a></footer>
+
+<script>
+(function () {
+  var LOADED_AT = Date.now();
+  var CONTACT = "ppo.viktorov.aa@gmail.com";
+  var PRODUCTS = {
+    "rulefold": { name: "Rulefold", icon: "/assets/rulefold-128.png" },
+    "font-for-this-site": { name: "Font For This Site", icon: "/assets/font-for-this-site-128.png" },
+    "page-link-status": { name: "Page Link Status", icon: "/assets/link-checker.svg" },
+    "save-tabs": { name: "Save Tabs", icon: "/assets/save-tabs-128.png" },
+    "keyword-highlighter": { name: "Keyword Highlighter", icon: "/assets/keyword-highlighter-128.png" },
+    "on-device-text-shortcuts": { name: "On-Device Text Shortcuts", icon: "/assets/on-device-text-shortcuts-128.png" },
+    "http-redirect-path": { name: "HTTP Redirect Path Toolbar", icon: null },
+    "paperwick": { name: "Paperwick", icon: "/assets/paperwick-128.png" },
+    "named-window-tabs": { name: "Named Window Tabs", icon: null },
+    "test": { name: "Test", icon: null }
+  };
+  var T = {
+    en: {
+      title: "Feedback — Legion Labs",
+      unTitle: "Sorry to see you go",
+      unTitleP: "Sorry to see {p} go",
+      unLead: "Could you tell us why? It takes a few seconds and helps us make it better.",
+      rTitle: "Sorry it wasn’t great",
+      rTitleP: "Sorry to hear that about {p}",
+      rLead: "Tell us what went wrong. We read every answer and fix what we can.",
+      unReasons: [
+        ["not_working", "It didn’t work on a site I use"],
+        ["hard_to_use", "It was hard to find or use"],
+        ["missing_feature", "It’s missing a feature I need"],
+        ["looks_bad", "I didn’t like how it looks"],
+        ["slow", "It was slow or made the browser slower"],
+        ["other_tool", "I found another tool"],
+        ["not_needed", "I no longer need it"],
+        ["other", "Other"]
+      ],
+      rReasons: [
+        ["not_working", "It doesn’t work on a site I use"],
+        ["hard_to_use", "It’s hard to find or use"],
+        ["missing_feature", "It’s missing a feature I need"],
+        ["looks_bad", "I don’t like how it looks"],
+        ["slow", "It’s slow"],
+        ["bug", "Something is broken"],
+        ["other", "Other"]
+      ],
+      rfUnReasons: [
+        ["rules_confusing", "Rules were confusing to set up"],
+        ["not_working", "It didn’t work on a site I use"],
+        ["hard_to_use", "It was hard to find or use"],
+        ["missing_feature", "It’s missing a feature I need"],
+        ["slow", "It was slow or made the browser slower"],
+        ["other_tool", "I found another tool"],
+        ["not_needed", "I no longer need it"],
+        ["other", "Other"]
+      ],
+      reasonsLegend: "What happened?",
+      message: "Anything else you’d like to tell us?",
+      email: "Your e-mail, if you’d like a reply",
+      optional: "(optional)",
+      emailHint: "We’ll only use it to answer you.",
+      send: "Send feedback",
+      sending: "Sending…",
+      empty: "Please pick a reason or write a few words.",
+      badEmail: "That e-mail doesn’t look right. Please check it or leave it empty.",
+      failed: "Couldn’t send right now. ",
+      tooMany: "Too many answers from your network right now. Please try again in a few minutes, or ",
+      tooManyMail: "send it by e-mail",
+      mailLink: "Send it by e-mail instead",
+      thanksTitle: "Thank you!",
+      thanksText: "Your feedback helps us make our extensions better.",
+      privacy: "Your answer is voluntary. We use it only to improve the extension. ",
+      privacyLink: "Privacy",
+      langBtn: "Switch to Russian",
+      themeDark: "Switch to light theme",
+      themeLight: "Switch to dark theme"
+    },
+    ru: {
+      title: "Обратная связь — Legion Labs",
+      unTitle: "Жаль, что вы уходите",
+      unTitleP: "Жаль, что вы удалили {p}",
+      unLead: "Расскажите, почему? Это займёт несколько секунд и поможет нам стать лучше.",
+      rTitle: "Жаль, что вам не понравилось",
+      rTitleP: "Жаль, что вам не понравилось, как работает {p}",
+      rLead: "Расскажите, что пошло не так. Мы читаем каждый ответ и исправляем то, что можем.",
+      unReasons: [
+        ["not_working", "Не работает на сайте, которым я пользуюсь"],
+        ["hard_to_use", "Трудно разобраться или найти нужное"],
+        ["missing_feature", "Не хватает нужной мне функции"],
+        ["looks_bad", "Не нравится, как выглядит"],
+        ["slow", "Работает медленно или тормозит браузер"],
+        ["other_tool", "Пользуюсь другим инструментом"],
+        ["not_needed", "Больше не нужно"],
+        ["other", "Другое"]
+      ],
+      rReasons: [
+        ["not_working", "Не работает на сайте, которым я пользуюсь"],
+        ["hard_to_use", "Трудно разобраться или найти нужное"],
+        ["missing_feature", "Не хватает нужной мне функции"],
+        ["looks_bad", "Не нравится, как выглядит"],
+        ["slow", "Работает медленно"],
+        ["bug", "Что-то сломано"],
+        ["other", "Другое"]
+      ],
+      rfUnReasons: [
+        ["rules_confusing", "Сложно настроить правила"],
+        ["not_working", "Не работает на сайте, которым я пользуюсь"],
+        ["hard_to_use", "Трудно разобраться или найти нужное"],
+        ["missing_feature", "Не хватает нужной мне функции"],
+        ["slow", "Работает медленно или тормозит браузер"],
+        ["other_tool", "Пользуюсь другим инструментом"],
+        ["not_needed", "Больше не нужно"],
+        ["other", "Другое"]
+      ],
+      reasonsLegend: "Что случилось?",
+      message: "Хотите что-то добавить?",
+      email: "Ваша почта, если хотите получить ответ",
+      optional: "(необязательно)",
+      emailHint: "Мы используем её только для ответа вам.",
+      send: "Отправить",
+      sending: "Отправляем…",
+      empty: "Выберите причину или напишите пару слов.",
+      badEmail: "Похоже, в адресе почты ошибка. Проверьте его или оставьте поле пустым.",
+      failed: "Сейчас отправить не получилось. ",
+      tooMany: "Сейчас слишком много ответов. Попробуйте ещё раз через несколько минут или ",
+      tooManyMail: "напишите нам по почте",
+      mailLink: "Отправить по почте",
+      thanksTitle: "Спасибо!",
+      thanksText: "Ваш отзыв поможет нам сделать расширения лучше.",
+      privacy: "Ответ добровольный. Мы используем его только для улучшения расширения. ",
+      privacyLink: "Конфиденциальность",
+      langBtn: "Переключить на английский",
+      themeDark: "Включить светлую тему",
+      themeLight: "Включить тёмную тему"
+    }
+  };
+
+  // Server texts that read badly are replaced on the page until the server copy is fixed.
+  var TEXT_FIXES = {
+    ru: { "Жаль, что {p} вас разочаровал(о)": "Жаль, что вам не понравилось, как работает {p}" }
+  };
+
+  var q = new URLSearchParams(location.search);
+  var slug = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+  var version = (q.get("v") || "").replace(/[^0-9A-Za-z.\-+]/g, "").slice(0, 30);
+  var src = q.get("src") === "rating" ? "rating" : "uninstall";
+  var stars = parseInt(q.get("stars") || "", 10);
+  if (!(src === "rating" && stars >= 1 && stars <= 5)) stars = null;
+  var product = PRODUCTS[slug] || null;
+  var productLabel = product ? product.name : "";
+  var serverForm = null; // set when GET /v1/forms succeeds
+
+  function detectLang() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i]).toLowerCase();
+      if (l.indexOf("ru") === 0) return "ru";
+      if (l.indexOf("en") === 0) return "en";
+    }
+    return "en";
+  }
+  var lang = detectLang();
+  var $ = function (id) { return document.getElementById(id); };
+
+  function pick(obj) {
+    if (!obj || typeof obj !== "object") return typeof obj === "string" ? obj : "";
+    return obj[lang] || obj.en || "";
+  }
+  function fixText(s) {
+    var f = TEXT_FIXES[lang];
+    return (f && f[s]) ? f[s] : s;
+  }
+  function fill(s) { return String(s || "").replace(/\{p\}/g, productLabel); }
+
+  function currentReasons() {
+    var t = T[lang];
+    if (serverForm && Array.isArray(serverForm.reasons) && serverForm.reasons.length) {
+      return serverForm.reasons.filter(function (r) { return r && r.id; }).map(function (r) {
+        return [String(r.id), pick(r.label) || String(r.id)];
+      });
+    }
+    if (src === "rating") return t.rReasons;
+    if (slug === "rulefold") return t.rfUnReasons;
+    return t.unReasons;
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    var heading, lead;
+    if (src === "rating") {
+      heading = productLabel ? t.rTitleP.replace("{p}", productLabel) : t.rTitle;
+      lead = t.rLead;
+    } else {
+      heading = productLabel ? t.unTitleP.replace("{p}", productLabel) : t.unTitle;
+      lead = t.unLead;
+    }
+    if (serverForm) {
+      var st = fixText(pick(serverForm.title));
+      var sl = fixText(pick(serverForm.lead));
+      if (st) heading = productLabel ? fill(st) : heading;
+      if (!productLabel && st && st.indexOf("{p}") < 0) heading = st;
+      if (sl) lead = fill(sl);
+      if (serverForm.legend && pick(serverForm.legend)) $("reasonsLegend").textContent = fill(pick(serverForm.legend));
+    }
+    $("heading").textContent = heading;
+    $("lead").textContent = lead;
+    if (productLabel) {
+      $("productRow").hidden = false;
+      $("productName").textContent = productLabel + (version ? " " + version : "");
+      if (product && product.icon) { $("productIcon").src = product.icon; $("productIcon").hidden = false; }
+      else { $("productIcon").hidden = true; }
+      if (stars) { $("starsGiven").hidden = false; $("starsGiven").textContent = "★".repeat(stars) + "☆".repeat(5 - stars); $("starsGiven").setAttribute("aria-label", stars + "/5"); }
+    }
+    if (!(serverForm && serverForm.legend && pick(serverForm.legend))) $("reasonsLegend").textContent = t.reasonsLegend;
+    var checked = {};
+    document.querySelectorAll("#reasons input").forEach(function (i) { checked[i.value] = i.checked; });
+    var box = $("reasons"); box.innerHTML = "";
+    currentReasons().forEach(function (r) {
+      var lab = document.createElement("label"); lab.className = "reason";
+      var inp = document.createElement("input"); inp.type = "checkbox"; inp.name = "reasons"; inp.value = r[0]; inp.checked = !!checked[r[0]];
+      var sp = document.createElement("span"); sp.textContent = r[1];
+      lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
+    });
+    var msgLabel = serverForm && serverForm.message ? pick(serverForm.message.label) : "";
+    var emLabel = serverForm && serverForm.email ? pick(serverForm.email.label) : "";
+    $("messageLabel").textContent = msgLabel || t.message;
+    $("emailLabel").textContent = emLabel || t.email;
+    if (serverForm && serverForm.message && serverForm.message.max > 0) $("message").maxLength = Math.min(serverForm.message.max, 2000);
+    var emailGroup = $("email").closest(".group");
+    if (emailGroup) emailGroup.hidden = !!(serverForm && serverForm.email && serverForm.email.enabled === false);
+    $("optional1").textContent = t.optional; $("optional2").textContent = t.optional;
+    $("emailHint").textContent = t.emailHint;
+    $("sendBtn").textContent = t.send;
+    $("thanksTitle").textContent = t.thanksTitle;
+    $("thanksText").textContent = t.thanksText;
+    var priv = $("privacy"); priv.textContent = t.privacy;
+    var a = document.createElement("a");
+    a.href = product && ["rulefold", "font-for-this-site", "save-tabs", "keyword-highlighter", "on-device-text-shortcuts", "http-redirect-path", "paperwick"].indexOf(slug) >= 0 ? "/" + slug + "/privacy.html" : "/privacy.html";
+    a.textContent = t.privacyLink; priv.appendChild(a);
+    $("langBtn").textContent = lang === "ru" ? "RU" : "EN";
+    $("langBtn").title = t.langBtn; $("langBtn").setAttribute("aria-label", t.langBtn);
+    syncThemeBtn();
+  }
+
+  function syncThemeBtn() {
+    var dark = document.documentElement.getAttribute("data-theme") !== "light";
+    var t = T[lang];
+    $("themeBtn").title = dark ? t.themeDark : t.themeLight;
+    $("themeBtn").setAttribute("aria-label", dark ? t.themeDark : t.themeLight);
+  }
+  try { var st = localStorage.getItem("legion-theme"); if (st === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
+
+  $("langBtn").addEventListener("click", function () { lang = lang === "ru" ? "en" : "ru"; setStatus(""); render(); });
+  $("themeBtn").addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("legion-theme", next); } catch (e) {}
+    syncThemeBtn();
+  });
+
+  function setStatus(text, kind, mailHref, mailText) {
+    var s = $("status"); s.textContent = text; s.className = "status" + (kind ? " " + kind : "");
+    if (mailHref) { var a = document.createElement("a"); a.href = mailHref; a.textContent = mailText || T[lang].mailLink; s.appendChild(a); }
+  }
+
+  function collect() {
+    var reasons = [];
+    document.querySelectorAll("#reasons input:checked").forEach(function (i) { reasons.push(i.value); });
+    var d = {
+      product: slug,
+      src: src,
+      stars: stars,
+      reasons: reasons,
+      message: $("message").value.trim().slice(0, 2000),
+      email: $("email").value.trim().slice(0, 254),
+      version: version,
+      lang: lang,
+      website: $("website").value, // honeypot, must stay empty
+      elapsed_ms: Math.max(0, Date.now() - LOADED_AT)
+    };
+    if (serverForm && serverForm.form_version !== undefined && serverForm.form_version !== null) d.form_version = serverForm.form_version;
+    return d;
+  }
+
+  function mailtoHref(d) {
+    var labels = {};
+    currentReasons().forEach(function (r) { labels[r[0]] = r[1]; });
+    var subject = "[feedback] " + (d.product || "extension") + (d.version ? " " + d.version : "") + " (" + d.src + (d.stars ? ", " + d.stars + "★" : "") + ")";
+    var body = "Reasons: " + d.reasons.map(function (r) { return labels[r] || r; }).join("; ") + "\n\n" + d.message + "\n\n" + (d.email ? "Reply to: " + d.email : "");
+    return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function showThanks() {
+    $("formCard").hidden = true;
+    $("thanksCard").hidden = false;
+    $("thanksCard").focus();
+  }
+
+  function errorCode(body) {
+    if (!body || typeof body !== "object") return "";
+    return String(body.code || body.error || "");
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var t = T[lang];
+    var d = collect();
+    if (!d.reasons.length && !d.message) { setStatus(t.empty, "err"); return; }
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { setStatus(t.badEmail, "err"); $("email").focus(); return; }
+    var endpoint = window.FEEDBACK_ENDPOINT || "";
+    if (!endpoint) { setStatus(t.failed, "err", mailtoHref(d)); return; }
+    $("sendBtn").disabled = true; setStatus(t.sending);
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(d),
+      credentials: "omit",
+      referrerPolicy: "no-referrer"
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (body) { return { status: r.status, body: body }; });
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 202 || (res.status >= 200 && res.status < 300)) { showThanks(); return; }
+      $("sendBtn").disabled = false;
+      if (res.status === 429) { setStatus(t.tooMany, "err", mailtoHref(d), t.tooManyMail); return; }
+      // 400 unknown_reason / unknown_product and any other rejection: offer the pre-filled e-mail.
+      setStatus(t.failed, "err", mailtoHref(d));
+    }).catch(function () {
+      $("sendBtn").disabled = false;
+      setStatus(t.failed, "err", mailtoHref(d));
+    });
+  });
+
+  function loadForm() {
+    var base = window.FEEDBACK_FORMS_BASE || "";
+    if (!base || !slug) return;
+    var url = base + encodeURIComponent(slug) + "?src=" + encodeURIComponent(src) + (stars ? "&stars=" + stars : "");
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    fetch(url, { method: "GET", credentials: "omit", referrerPolicy: "no-referrer", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var f = data && data.form;
+        if (!data || data.ok === false || !f || !Array.isArray(f.reasons)) return;
+        serverForm = f;
+        if (f.name && !PRODUCTS[slug]) { productLabel = String(f.name); product = { name: productLabel, icon: null }; }
+        render();
+      })
+      .catch(function () { /* keep built-in questions */ })
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+
+  render();
+  loadForm();
+})();
+</script>
+</body>
+</html>
