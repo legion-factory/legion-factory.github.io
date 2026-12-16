@@ -10,18 +10,11 @@ URL: `https://legion-factory.dev/feedback/?p=<slug>&v=<version>&src=uninstall|ra
 - Theme: Nord dark by default; the theme button switches to light (shared `legion-theme` key with the rest of the site).
 - No cookies, no analytics, no account. `noindex`.
 
-## Submit target
+## Backend
 
-`config.js` → `window.FEEDBACK_ENDPOINT`. Empty means no backend yet: pressing Send shows a pre-filled `mailto:ppo.viktorov.aa@gmail.com` link instead.
-
-When set, the page sends `POST` with `Content-Type: application/json`:
-
-```json
-{"product":"rulefold","version":"0.2.0","src":"rating","stars":3,
- "reasons":["missing_feature"],"message":"…","email":"…","lang":"en","website":""}
-```
-
-`website` is a honeypot and must be empty. Reason ids: `not_working`, `hard_to_use`, `missing_feature`, `looks_bad`, `slow`, `other_tool`, `not_needed`, `bug`, `other`.
-The endpoint must answer 2xx and allow CORS from `https://legion-factory.dev` (and handle the `OPTIONS` preflight). On any error the page offers the mailto fallback.
-
-**Do not merge/deploy until a receiving backend is chosen and running.**
+- Submit: `POST https://feedback.legion-spark.dev:4443/v1/feedback` (`config.js` → `window.FEEDBACK_ENDPOINT`).
+- Questions: `GET https://feedback.legion-spark.dev:4443/v1/forms/<p>?src=<src>&stars=<n>`; the forms base is derived from the endpoint. The page uses the server title, lead, reasons, labels, message/e-mail labels and sends back `form_version`.
+- If GET fails, the built-in lists are shown. For Rulefold uninstall the fallback omits `looks_bad` and includes `rules_confusing`, matching the server form.
+- Payload: `product, src, stars, reasons[], message, email, version, lang, website, elapsed_ms, form_version` (only these fields; unknown fields are rejected).
+- 201/202 → thank-you. 429 → “too many answers, try later” plus a mail link. 400 (unknown_reason / unknown_product), other errors and network failures → pre-filled `mailto:ppo.viktorov.aa@gmail.com`.
+- The server still returns the RU rating title “Жаль, что {p} вас разочаровал(о)”; the page replaces that exact string with “Жаль, что вам не понравилось, как работает {p}”.

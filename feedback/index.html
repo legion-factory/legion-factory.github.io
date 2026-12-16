@@ -111,12 +111,12 @@
 
       <div class="group">
         <label class="field" for="message"><span id="messageLabel"></span> <span class="opt" id="optional1"></span></label>
-        <textarea id="message" name="message" maxlength="4000"></textarea>
+        <textarea id="message" name="message" maxlength="2000"></textarea>
       </div>
 
       <div class="group">
         <label class="field" for="email"><span id="emailLabel"></span> <span class="opt" id="optional2"></span></label>
-        <input type="email" id="email" name="email" maxlength="200" autocomplete="email" inputmode="email">
+        <input type="email" id="email" name="email" maxlength="254" autocomplete="email" inputmode="email">
         <p class="hint" id="emailHint"></p>
       </div>
 
@@ -145,6 +145,7 @@
 
 <script>
 (function () {
+  var LOADED_AT = Date.now();
   var CONTACT = "ppo.viktorov.aa@gmail.com";
   var PRODUCTS = {
     "rulefold": { name: "Rulefold", icon: "/assets/rulefold-128.png" },
@@ -155,7 +156,8 @@
     "on-device-text-shortcuts": { name: "On-Device Text Shortcuts", icon: "/assets/on-device-text-shortcuts-128.png" },
     "http-redirect-path": { name: "HTTP Redirect Path Toolbar", icon: null },
     "paperwick": { name: "Paperwick", icon: "/assets/paperwick-128.png" },
-    "named-window-tabs": { name: "Named Window Tabs", icon: null }
+    "named-window-tabs": { name: "Named Window Tabs", icon: null },
+    "test": { name: "Test", icon: null }
   };
   var T = {
     en: {
@@ -185,6 +187,16 @@
         ["bug", "Something is broken"],
         ["other", "Other"]
       ],
+      rfUnReasons: [
+        ["rules_confusing", "Rules were confusing to set up"],
+        ["not_working", "It didn’t work on a site I use"],
+        ["hard_to_use", "It was hard to find or use"],
+        ["missing_feature", "It’s missing a feature I need"],
+        ["slow", "It was slow or made the browser slower"],
+        ["other_tool", "I found another tool"],
+        ["not_needed", "I no longer need it"],
+        ["other", "Other"]
+      ],
       reasonsLegend: "What happened?",
       message: "Anything else you’d like to tell us?",
       email: "Your e-mail, if you’d like a reply",
@@ -195,8 +207,9 @@
       empty: "Please pick a reason or write a few words.",
       badEmail: "That e-mail doesn’t look right. Please check it or leave it empty.",
       failed: "Couldn’t send right now. ",
+      tooMany: "Too many answers from your network right now. Please try again in a few minutes, or ",
+      tooManyMail: "send it by e-mail",
       mailLink: "Send it by e-mail instead",
-      notReady: "Sending isn’t available right now. ",
       thanksTitle: "Thank you!",
       thanksText: "Your feedback helps us make our extensions better.",
       privacy: "Your answer is voluntary. We use it only to improve the extension. ",
@@ -211,7 +224,7 @@
       unTitleP: "Жаль, что вы удалили {p}",
       unLead: "Расскажите, почему? Это займёт несколько секунд и поможет нам стать лучше.",
       rTitle: "Жаль, что вам не понравилось",
-      rTitleP: "Жаль, что {p} вас разочаровал(о)",
+      rTitleP: "Жаль, что вам не понравилось, как работает {p}",
       rLead: "Расскажите, что пошло не так. Мы читаем каждый ответ и исправляем то, что можем.",
       unReasons: [
         ["not_working", "Не работает на сайте, которым я пользуюсь"],
@@ -232,6 +245,16 @@
         ["bug", "Что-то сломано"],
         ["other", "Другое"]
       ],
+      rfUnReasons: [
+        ["rules_confusing", "Сложно настроить правила"],
+        ["not_working", "Не работает на сайте, которым я пользуюсь"],
+        ["hard_to_use", "Трудно разобраться или найти нужное"],
+        ["missing_feature", "Не хватает нужной мне функции"],
+        ["slow", "Работает медленно или тормозит браузер"],
+        ["other_tool", "Пользуюсь другим инструментом"],
+        ["not_needed", "Больше не нужно"],
+        ["other", "Другое"]
+      ],
       reasonsLegend: "Что случилось?",
       message: "Хотите что-то добавить?",
       email: "Ваша почта, если хотите получить ответ",
@@ -242,8 +265,9 @@
       empty: "Выберите причину или напишите пару слов.",
       badEmail: "Похоже, в адресе почты ошибка. Проверьте его или оставьте поле пустым.",
       failed: "Сейчас отправить не получилось. ",
+      tooMany: "Сейчас слишком много ответов. Попробуйте ещё раз через несколько минут или ",
+      tooManyMail: "напишите нам по почте",
       mailLink: "Отправить по почте",
-      notReady: "Сейчас отправить не получается. ",
       thanksTitle: "Спасибо!",
       thanksText: "Ваш отзыв поможет нам сделать расширения лучше.",
       privacy: "Ответ добровольный. Мы используем его только для улучшения расширения. ",
@@ -254,14 +278,20 @@
     }
   };
 
+  // Server texts that read badly are replaced on the page until the server copy is fixed.
+  var TEXT_FIXES = {
+    ru: { "Жаль, что {p} вас разочаровал(о)": "Жаль, что вам не понравилось, как работает {p}" }
+  };
+
   var q = new URLSearchParams(location.search);
   var slug = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
   var version = (q.get("v") || "").replace(/[^0-9A-Za-z.\-+]/g, "").slice(0, 30);
   var src = q.get("src") === "rating" ? "rating" : "uninstall";
   var stars = parseInt(q.get("stars") || "", 10);
-  if (!(src === "rating" && stars >= 1 && stars <= 3)) stars = null;
+  if (!(src === "rating" && stars >= 1 && stars <= 5)) stars = null;
   var product = PRODUCTS[slug] || null;
   var productLabel = product ? product.name : "";
+  var serverForm = null; // set when GET /v1/forms succeeds
 
   function detectLang() {
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
@@ -275,6 +305,28 @@
   var lang = detectLang();
   var $ = function (id) { return document.getElementById(id); };
 
+  function pick(obj) {
+    if (!obj || typeof obj !== "object") return typeof obj === "string" ? obj : "";
+    return obj[lang] || obj.en || "";
+  }
+  function fixText(s) {
+    var f = TEXT_FIXES[lang];
+    return (f && f[s]) ? f[s] : s;
+  }
+  function fill(s) { return String(s || "").replace(/\{p\}/g, productLabel); }
+
+  function currentReasons() {
+    var t = T[lang];
+    if (serverForm && Array.isArray(serverForm.reasons) && serverForm.reasons.length) {
+      return serverForm.reasons.filter(function (r) { return r && r.id; }).map(function (r) {
+        return [String(r.id), pick(r.label) || String(r.id)];
+      });
+    }
+    if (src === "rating") return t.rReasons;
+    if (slug === "rulefold") return t.rfUnReasons;
+    return t.unReasons;
+  }
+
   function render() {
     var t = T[lang];
     document.documentElement.lang = lang;
@@ -287,32 +339,45 @@
       heading = productLabel ? t.unTitleP.replace("{p}", productLabel) : t.unTitle;
       lead = t.unLead;
     }
+    if (serverForm) {
+      var st = fixText(pick(serverForm.title));
+      var sl = fixText(pick(serverForm.lead));
+      if (st) heading = productLabel ? fill(st) : heading;
+      if (!productLabel && st && st.indexOf("{p}") < 0) heading = st;
+      if (sl) lead = fill(sl);
+      if (serverForm.legend && pick(serverForm.legend)) $("reasonsLegend").textContent = fill(pick(serverForm.legend));
+    }
     $("heading").textContent = heading;
     $("lead").textContent = lead;
     if (productLabel) {
       $("productRow").hidden = false;
       $("productName").textContent = productLabel + (version ? " " + version : "");
-      if (product.icon) { $("productIcon").src = product.icon; $("productIcon").hidden = false; }
+      if (product && product.icon) { $("productIcon").src = product.icon; $("productIcon").hidden = false; }
+      else { $("productIcon").hidden = true; }
       if (stars) { $("starsGiven").hidden = false; $("starsGiven").textContent = "★".repeat(stars) + "☆".repeat(5 - stars); $("starsGiven").setAttribute("aria-label", stars + "/5"); }
     }
-    $("reasonsLegend").textContent = t.reasonsLegend;
+    if (!(serverForm && serverForm.legend && pick(serverForm.legend))) $("reasonsLegend").textContent = t.reasonsLegend;
     var checked = {};
     document.querySelectorAll("#reasons input").forEach(function (i) { checked[i.value] = i.checked; });
     var box = $("reasons"); box.innerHTML = "";
-    (src === "rating" ? t.rReasons : t.unReasons).forEach(function (r) {
+    currentReasons().forEach(function (r) {
       var lab = document.createElement("label"); lab.className = "reason";
       var inp = document.createElement("input"); inp.type = "checkbox"; inp.name = "reasons"; inp.value = r[0]; inp.checked = !!checked[r[0]];
       var sp = document.createElement("span"); sp.textContent = r[1];
       lab.appendChild(inp); lab.appendChild(sp); box.appendChild(lab);
     });
-    $("messageLabel").textContent = t.message;
-    $("emailLabel").textContent = t.email;
+    var msgLabel = serverForm && serverForm.message ? pick(serverForm.message.label) : "";
+    var emLabel = serverForm && serverForm.email ? pick(serverForm.email.label) : "";
+    $("messageLabel").textContent = msgLabel || t.message;
+    $("emailLabel").textContent = emLabel || t.email;
+    if (serverForm && serverForm.message && serverForm.message.max > 0) $("message").maxLength = Math.min(serverForm.message.max, 2000);
+    var emailGroup = $("email").closest(".group");
+    if (emailGroup) emailGroup.hidden = !!(serverForm && serverForm.email && serverForm.email.enabled === false);
     $("optional1").textContent = t.optional; $("optional2").textContent = t.optional;
     $("emailHint").textContent = t.emailHint;
     $("sendBtn").textContent = t.send;
     $("thanksTitle").textContent = t.thanksTitle;
     $("thanksText").textContent = t.thanksText;
-    var langName = { en: "English", ru: "Русский" };
     var priv = $("privacy"); priv.textContent = t.privacy;
     var a = document.createElement("a");
     a.href = product && ["rulefold", "font-for-this-site", "save-tabs", "keyword-highlighter", "on-device-text-shortcuts", "http-redirect-path", "paperwick"].indexOf(slug) >= 0 ? "/" + slug + "/privacy.html" : "/privacy.html";
@@ -338,30 +403,35 @@
     syncThemeBtn();
   });
 
-  function setStatus(text, kind, mailHref) {
+  function setStatus(text, kind, mailHref, mailText) {
     var s = $("status"); s.textContent = text; s.className = "status" + (kind ? " " + kind : "");
-    if (mailHref) { var a = document.createElement("a"); a.href = mailHref; a.textContent = T[lang].mailLink; s.appendChild(a); }
+    if (mailHref) { var a = document.createElement("a"); a.href = mailHref; a.textContent = mailText || T[lang].mailLink; s.appendChild(a); }
   }
 
   function collect() {
     var reasons = [];
     document.querySelectorAll("#reasons input:checked").forEach(function (i) { reasons.push(i.value); });
-    return {
-      product: slug || null,
-      version: version || null,
+    var d = {
+      product: slug,
       src: src,
       stars: stars,
       reasons: reasons,
-      message: $("message").value.trim(),
-      email: $("email").value.trim(),
+      message: $("message").value.trim().slice(0, 2000),
+      email: $("email").value.trim().slice(0, 254),
+      version: version,
       lang: lang,
-      website: $("website").value // honeypot, must stay empty
+      website: $("website").value, // honeypot, must stay empty
+      elapsed_ms: Math.max(0, Date.now() - LOADED_AT)
     };
+    if (serverForm && serverForm.form_version !== undefined && serverForm.form_version !== null) d.form_version = serverForm.form_version;
+    return d;
   }
 
   function mailtoHref(d) {
+    var labels = {};
+    currentReasons().forEach(function (r) { labels[r[0]] = r[1]; });
     var subject = "[feedback] " + (d.product || "extension") + (d.version ? " " + d.version : "") + " (" + d.src + (d.stars ? ", " + d.stars + "★" : "") + ")";
-    var body = "Reasons: " + d.reasons.join(", ") + "\n\n" + d.message + "\n\n" + (d.email ? "Reply to: " + d.email : "");
+    var body = "Reasons: " + d.reasons.map(function (r) { return labels[r] || r; }).join("; ") + "\n\n" + d.message + "\n\n" + (d.email ? "Reply to: " + d.email : "");
     return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
@@ -371,6 +441,11 @@
     $("thanksCard").focus();
   }
 
+  function errorCode(body) {
+    if (!body || typeof body !== "object") return "";
+    return String(body.code || body.error || "");
+  }
+
   $("form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var t = T[lang];
@@ -378,7 +453,7 @@
     if (!d.reasons.length && !d.message) { setStatus(t.empty, "err"); return; }
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { setStatus(t.badEmail, "err"); $("email").focus(); return; }
     var endpoint = window.FEEDBACK_ENDPOINT || "";
-    if (!endpoint) { setStatus(t.notReady, "err", mailtoHref(d)); return; }
+    if (!endpoint) { setStatus(t.failed, "err", mailtoHref(d)); return; }
     $("sendBtn").disabled = true; setStatus(t.sending);
     fetch(endpoint, {
       method: "POST",
@@ -387,15 +462,40 @@
       credentials: "omit",
       referrerPolicy: "no-referrer"
     }).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      showThanks();
+      return r.json().catch(function () { return null; }).then(function (body) { return { status: r.status, body: body }; });
+    }).then(function (res) {
+      if (res.status === 201 || res.status === 202 || (res.status >= 200 && res.status < 300)) { showThanks(); return; }
+      $("sendBtn").disabled = false;
+      if (res.status === 429) { setStatus(t.tooMany, "err", mailtoHref(d), t.tooManyMail); return; }
+      // 400 unknown_reason / unknown_product and any other rejection: offer the pre-filled e-mail.
+      setStatus(t.failed, "err", mailtoHref(d));
     }).catch(function () {
       $("sendBtn").disabled = false;
       setStatus(t.failed, "err", mailtoHref(d));
     });
   });
 
+  function loadForm() {
+    var base = window.FEEDBACK_FORMS_BASE || "";
+    if (!base || !slug) return;
+    var url = base + encodeURIComponent(slug) + "?src=" + encodeURIComponent(src) + (stars ? "&stars=" + stars : "");
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+    fetch(url, { method: "GET", credentials: "omit", referrerPolicy: "no-referrer", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (data) {
+        var f = data && data.form;
+        if (!data || data.ok === false || !f || !Array.isArray(f.reasons)) return;
+        serverForm = f;
+        if (f.name && !PRODUCTS[slug]) { productLabel = String(f.name); product = { name: productLabel, icon: null }; }
+        render();
+      })
+      .catch(function () { /* keep built-in questions */ })
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+
   render();
+  loadForm();
 })();
 </script>
 </body>
