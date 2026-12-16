@@ -187,16 +187,6 @@
         ["bug", "Something is broken"],
         ["other", "Other"]
       ],
-      rfUnReasons: [
-        ["rules_confusing", "Rules were confusing to set up"],
-        ["not_working", "It didn’t work on a site I use"],
-        ["hard_to_use", "It was hard to find or use"],
-        ["missing_feature", "It’s missing a feature I need"],
-        ["slow", "It was slow or made the browser slower"],
-        ["other_tool", "I found another tool"],
-        ["not_needed", "I no longer need it"],
-        ["other", "Other"]
-      ],
       reasonsLegend: "What happened?",
       message: "Anything else you’d like to tell us?",
       email: "Your e-mail, if you’d like a reply",
@@ -245,16 +235,6 @@
         ["bug", "Что-то сломано"],
         ["other", "Другое"]
       ],
-      rfUnReasons: [
-        ["rules_confusing", "Сложно настроить правила"],
-        ["not_working", "Не работает на сайте, которым я пользуюсь"],
-        ["hard_to_use", "Трудно разобраться или найти нужное"],
-        ["missing_feature", "Не хватает нужной мне функции"],
-        ["slow", "Работает медленно или тормозит браузер"],
-        ["other_tool", "Пользуюсь другим инструментом"],
-        ["not_needed", "Больше не нужно"],
-        ["other", "Другое"]
-      ],
       reasonsLegend: "Что случилось?",
       message: "Хотите что-то добавить?",
       email: "Ваша почта, если хотите получить ответ",
@@ -278,10 +258,6 @@
     }
   };
 
-  // Server texts that read badly are replaced on the page until the server copy is fixed.
-  var TEXT_FIXES = {
-    ru: { "Жаль, что {p} вас разочаровал(о)": "Жаль, что вам не понравилось, как работает {p}" }
-  };
 
   var q = new URLSearchParams(location.search);
   var slug = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
@@ -302,16 +278,20 @@
     }
     return "en";
   }
-  var lang = detectLang();
+  // Extensions pass their UI language as &lang=<code> (ru, en, de, pt_BR, zh_CN...).
+  // ru* -> RU, en* -> EN, any other code -> browser language logic, then EN.
+  function initialLang() {
+    var p = (q.get("lang") || "").trim().toLowerCase().split(/[_-]/)[0];
+    if (p === "ru") return "ru";
+    if (p === "en") return "en";
+    return detectLang();
+  }
+  var lang = initialLang();
   var $ = function (id) { return document.getElementById(id); };
 
   function pick(obj) {
     if (!obj || typeof obj !== "object") return typeof obj === "string" ? obj : "";
     return obj[lang] || obj.en || "";
-  }
-  function fixText(s) {
-    var f = TEXT_FIXES[lang];
-    return (f && f[s]) ? f[s] : s;
   }
   function fill(s) { return String(s || "").replace(/\{p\}/g, productLabel); }
 
@@ -323,7 +303,6 @@
       });
     }
     if (src === "rating") return t.rReasons;
-    if (slug === "rulefold") return t.rfUnReasons;
     return t.unReasons;
   }
 
@@ -340,8 +319,8 @@
       lead = t.unLead;
     }
     if (serverForm) {
-      var st = fixText(pick(serverForm.title));
-      var sl = fixText(pick(serverForm.lead));
+      var st = pick(serverForm.title);
+      var sl = pick(serverForm.lead);
       if (st) heading = productLabel ? fill(st) : heading;
       if (!productLabel && st && st.indexOf("{p}") < 0) heading = st;
       if (sl) lead = fill(sl);
