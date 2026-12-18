@@ -162,6 +162,7 @@
       name: "Rulefold",
       icon: "/assets/rulefold-128.png",
       stores: {
+        cws: "https://chromewebstore.google.com/detail/mckhkbjinkhoihbaefknlgejjfckbgja/reviews",
         edge: "https://microsoftedge.microsoft.com/addons/detail/jdoocfgljhgeiifpfmeanngajbcdnmfk",
         firefox: "https://addons.mozilla.org/firefox/addon/rulefold/reviews/"
       }
@@ -323,6 +324,7 @@
     var stores = product && product.stores;
     if (!stores) return null;
     var req = (q.get("store") || "").toLowerCase();
+    if (req === "chrome") req = "cws";
     if (req && stores[req]) return { key: req, url: stores[req], label: STORE_NAMES[req] || req };
     var ua = navigator.userAgent || "";
     var pref = /Edg\//.test(ua) ? "edge" : (/Firefox\//.test(ua) ? "firefox" : "cws");

@@ -17,7 +17,7 @@
 </head>
 <body>
 <h1>Privacy Policy — Rulefold - Copy CSS, Colors &amp; Fonts</h1>
-<p class="meta">Last updated: 2026-12-10 (version 0.1.0)</p>
+<p class="meta">Last updated: 2026-12-18 (version 0.2.1)</p>
 <p>Rulefold is a CSS inspector browser extension published by Legion Labs. It does not collect, store, or transmit personal data. There is no account, no analytics, and no advertising.</p>
 <p>Contact: <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a></p>
 
@@ -25,10 +25,11 @@
 <p>Inspection runs in the browser tab you chose. Computed styles, colors, fonts, and image addresses are read only to show them to you and to copy what you ask for. They are not sent to Legion Labs or to anyone else.</p>
 
 <h2>What is stored on this device</h2>
-<p>Settings (theme, language, color format, and whether the box overlay is shown) stay in <code>chrome.storage.local</code> on your device. A local count of pinned elements is stored the same way so the optional rating note knows when to appear.</p>
+<p>Settings (theme, language, color format, whether the box overlay is shown, and whether the optional rating prompt is dismissed) stay in <code>chrome.storage.local</code> on your device. A local count of successful copies is stored the same way so the optional rating row knows when to appear.</p>
 
-<h2>Network and remote code</h2>
-<p>The extension does not include remote code or network requests of its own. Copying writes to the clipboard only after you click a copy control. Opening an image address is the browser navigating to a URL you chose. The “by Legion Labs” link opens <a href="https://legion-factory.github.io/">https://legion-factory.github.io/</a> only if you click it.</p>
+<h2>Network, remote code, and voluntary feedback</h2>
+<p>The extension does not include analytics, accounts, remote code, or automatic network requests of its own. Copying writes to the clipboard only after you click a copy control or use the copy shortcut. Opening an image address is the browser navigating to a URL you chose. The “by Legion Labs” link opens <a href="https://legion-factory.github.io/">https://legion-factory.github.io/</a> only if you click it.</p>
+<p>On uninstall, the browser opens a voluntary feedback survey at <a href="https://legion-factory.dev/feedback/">https://legion-factory.dev/feedback/</a> (<code>src=uninstall</code> via <code>setUninstallURL</code>). The same voluntary feedback page can open from the rating prompt if you select 1–3 stars (<code>src=rating</code>). The extension does not send answers automatically; you choose whether to submit anything on that page, and a visible link to the store review page remains available either way.</p>
 
 <h2>Permissions</h2>
 <ul>
