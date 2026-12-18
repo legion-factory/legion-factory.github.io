@@ -4,6 +4,7 @@
 
 ## Blog articles (English)
 
+- [How to export Chrome extension reviews to CSV](https://legion-factory.dev/blog/en/products/export-chrome-web-store-reviews-csv/): How to export Chrome Web Store reviews to CSV together with the extension's details. A real run as an example: Dark Reader, 10 rows, 1 extension row and 9 reviews. Limits and FAQ.
 - [One page of 100: what official Apify Store search returns after 15 November](https://legion-factory.dev/blog/en/products/apify-store-search-one-page/): Since 15 November 2026 the official Apify Store search API returns a single page of at most 100 actors. Two of our actors were in the author’s catalog and were not among the first 25 official results for their own queries.
 - [Who holds CEP certificates: India 38%, China 18%. A look at all 9,600 EDQM records](https://legion-factory.dev/blog/en/products/edqm-cep-certificates/): A look at the complete EDQM CEP file: holder countries, certificate types, concentration and crowded substances. The date in the file is the date of the latest version, not a measure of growth.
 - [SEC staff letters: from 154 a year down to 12, then 6.6× more by November 2026](https://legion-factory.dev/blog/en/products/sec-no-action-letters/): We counted all 2,710 SEC staff letter entries on three sec.gov pages. From 2002 the flow fell from 154 entries a year on average to 12 in 2024; by 24 November 2026, in the same window, it is 6.6 times 2024. What the data shows and what it does not, including Rule 14a-8 and page coverage.
@@ -12,6 +13,7 @@
 
 ## Статьи блога (русский)
 
+- [Как выгрузить отзывы о расширении Chrome в CSV](https://legion-factory.dev/blog/products/export-chrome-web-store-reviews-csv/): Как выгрузить отзывы о расширении Chrome Web Store в CSV вместе с данными расширения. Пример реального запуска: Dark Reader, 10 строк, 1 строка расширения и 9 отзывов. Ограничения и FAQ.
 - [Одна страница из 100: что отдаёт официальный поиск Apify Store после 15 ноября](https://legion-factory.dev/blog/products/apify-store-search-one-page/): После 15 ноября 2026 года официальный API поиска Apify Store возвращает одну страницу не больше чем из 100 акторов. Два наших актора были в каталоге автора и не входили в первые 25 официальных результатов своего запроса.
 - [Кто держит сертификаты CEP: Индия 38%, Китай 18%. Разбор всех 9 600 записей EDQM](https://legion-factory.dev/blog/products/edqm-cep-certificates/): Разбор полного файла сертификатов CEP (EDQM): страны держателей, типы сертификатов, концентрация и переполненные вещества. Дата выдачи в файле — дата последней версии, а не роста.
 - [Письма персонала SEC: со 154 в год до 12, к ноябрю 2026-го рост в 6,6 раза](https://legion-factory.dev/blog/products/sec-no-action-letters/): Посчитали все 2710 записей о письмах персонала SEC на трёх страницах sec.gov. С 2002 года поток упал в среднем со 154 записей в год до 12 в 2024-м; к 24 ноября 2026-го в том же окне рост в 6,6 раза. Что данные показывают, а что нет, в том числе про правило 14a-8 и охват страниц.
