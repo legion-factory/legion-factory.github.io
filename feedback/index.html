@@ -63,6 +63,9 @@
     border: 0; border-radius: 10px; padding: 11px 22px; cursor: pointer; }
   button.send:hover { filter: brightness(1.07); }
   button.send:disabled { opacity: .6; cursor: default; }
+  a.store-link { font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a.store-link:hover { filter: brightness(1.1); }
+  .thanks a.store-link { display: inline-block; margin-top: 14px; }
   .status { margin: 14px 0 0; font-size: 15px; }
   .status.err { color: var(--err-text); }
   .status a { color: var(--accent); }
@@ -126,6 +129,7 @@
 
       <div class="actions">
         <button type="submit" class="send" id="sendBtn"></button>
+        <a class="store-link" id="storeLink" target="_blank" rel="noopener noreferrer" hidden></a>
       </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
@@ -138,6 +142,7 @@
     </div>
     <h1 id="thanksTitle"></h1>
     <p id="thanksText"></p>
+    <a class="store-link" id="thanksStoreLink" target="_blank" rel="noopener noreferrer" hidden></a>
   </div>
 </main>
 
@@ -147,15 +152,58 @@
 (function () {
   var LOADED_AT = Date.now();
   var CONTACT = "ppo.viktorov.aa@gmail.com";
+  var STORE_NAMES = {
+    cws: "Chrome Web Store",
+    edge: "Edge Add-ons",
+    firefox: "Firefox Add-ons"
+  };
   var PRODUCTS = {
-    "rulefold": { name: "Rulefold", icon: "/assets/rulefold-128.png" },
-    "font-for-this-site": { name: "Font For This Site", icon: "/assets/font-for-this-site-128.png" },
+    "rulefold": {
+      name: "Rulefold",
+      icon: "/assets/rulefold-128.png",
+      stores: {
+        edge: "https://microsoftedge.microsoft.com/addons/detail/jdoocfgljhgeiifpfmeanngajbcdnmfk",
+        firefox: "https://addons.mozilla.org/firefox/addon/rulefold/reviews/"
+      }
+    },
+    "font-for-this-site": {
+      name: "Font For This Site",
+      icon: "/assets/font-for-this-site-128.png",
+      stores: {
+        cws: "https://chromewebstore.google.com/detail/lcjgfinemifhbmbhaenijakpeakkbihh/reviews",
+        edge: "https://microsoftedge.microsoft.com/addons/detail/ojflaldoadmkcdfhdaeclldndhpeoilh",
+        firefox: "https://addons.mozilla.org/firefox/addon/font-for-this-site-legion/reviews/"
+      }
+    },
     "page-link-status": { name: "Page Link Status", icon: "/assets/link-checker.svg" },
-    "save-tabs": { name: "Save Tabs", icon: "/assets/save-tabs-128.png" },
-    "keyword-highlighter": { name: "Keyword Highlighter", icon: "/assets/keyword-highlighter-128.png" },
+    "save-tabs": {
+      name: "Save Tabs",
+      icon: "/assets/save-tabs-128.png",
+      stores: {
+        cws: "https://chromewebstore.google.com/detail/behkaailcjehkkphlehdieecdehbokak/reviews",
+        edge: "https://microsoftedge.microsoft.com/addons/detail/abpjnlibcoklbgcbehhdpfcnalcacdhn",
+        firefox: "https://addons.mozilla.org/firefox/addon/save-tabs-legion/reviews/"
+      }
+    },
+    "keyword-highlighter": {
+      name: "Keyword Highlighter",
+      icon: "/assets/keyword-highlighter-128.png",
+      stores: {
+        cws: "https://chromewebstore.google.com/detail/ellfnalanbfpdijfbjadhmkghcibhaia/reviews",
+        edge: "https://microsoftedge.microsoft.com/addons/detail/kckipnpfgmgdcmhloijbchlnjabaocha",
+        firefox: "https://addons.mozilla.org/firefox/addon/keyword-highlighter-legion/reviews/"
+      }
+    },
     "on-device-text-shortcuts": { name: "On-Device Text Shortcuts", icon: "/assets/on-device-text-shortcuts-128.png" },
     "http-redirect-path": { name: "HTTP Redirect Path Toolbar", icon: null },
-    "paperwick": { name: "Paperwick", icon: "/assets/paperwick-128.png" },
+    "paperwick": {
+      name: "Paperwick",
+      icon: "/assets/paperwick-128.png",
+      stores: {
+        edge: "https://microsoftedge.microsoft.com/addons/detail/omjkhhjihonodmibmnphfkgmcdmijmbe",
+        firefox: "https://addons.mozilla.org/firefox/addon/paperwick/reviews/"
+      }
+    },
     "named-window-tabs": { name: "Named Window Tabs", icon: null },
     "test": { name: "Test", icon: null }
   };
@@ -271,6 +319,21 @@
   var productLabel = product ? product.name : "";
   var serverForm = null; // set when GET /v1/forms succeeds
 
+  function resolveStoreLink() {
+    var stores = product && product.stores;
+    if (!stores) return null;
+    var req = (q.get("store") || "").toLowerCase();
+    if (req && stores[req]) return { key: req, url: stores[req], label: STORE_NAMES[req] || req };
+    var ua = navigator.userAgent || "";
+    var pref = /Edg\//.test(ua) ? "edge" : (/Firefox\//.test(ua) ? "firefox" : "cws");
+    var order = [pref, "cws", "edge", "firefox"];
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i];
+      if (stores[k]) return { key: k, url: stores[k], label: STORE_NAMES[k] || k };
+    }
+    return null;
+  }
+
   function detectLang() {
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
     for (var i = 0; i < list.length; i++) {
@@ -359,6 +422,17 @@
     $("sendBtn").textContent = t.send;
     $("thanksTitle").textContent = t.thanksTitle;
     $("thanksText").textContent = t.thanksText;
+    var storeInfo = resolveStoreLink();
+    [$("storeLink"), $("thanksStoreLink")].forEach(function (el) {
+      if (!el) return;
+      if (src === "rating" && storeInfo) {
+        el.href = storeInfo.url;
+        el.textContent = lang === "ru" ? "Всё равно оценить в " + storeInfo.label : "Rate in " + storeInfo.label + " anyway";
+        el.hidden = false;
+      } else {
+        el.hidden = true;
+      }
+    });
     var priv = $("privacy"); priv.textContent = t.privacy;
     var a = document.createElement("a");
     a.href = product && ["rulefold", "font-for-this-site", "save-tabs", "keyword-highlighter", "on-device-text-shortcuts", "http-redirect-path", "paperwick"].indexOf(slug) >= 0 ? "/" + slug + "/privacy.html" : "/privacy.html";
