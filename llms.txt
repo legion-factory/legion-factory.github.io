@@ -4,6 +4,7 @@
 
 ## Blog articles (English)
 
+- [The official EMA dump: 2,765 medicines and an EPAR report for 1,277 of 1,569](https://legion-factory.dev/blog/en/products/ema-epar/): Official EMA JSON dumps as of 30 November 2026: 2,765 centralised-procedure medicines, 1,569 authorised human medicines, an assessment report in the EPAR catalog for 1,277 of them.
 - [How to export Chrome extension reviews to CSV](https://legion-factory.dev/blog/en/products/export-chrome-web-store-reviews-csv/): How to export Chrome Web Store reviews to CSV together with the extension's details. A real run as an example: Dark Reader, 10 rows, 1 extension row and 9 reviews. Limits and FAQ.
 - [One page of 100: what official Apify Store search returns after 15 November](https://legion-factory.dev/blog/en/products/apify-store-search-one-page/): Since 15 November 2026 the official Apify Store search API returns a single page of at most 100 actors. Two of our actors were in the author’s catalog and were not among the first 25 official results for their own queries.
 - [Who holds CEP certificates: India 38%, China 18%. A look at all 9,600 EDQM records](https://legion-factory.dev/blog/en/products/edqm-cep-certificates/): A look at the complete EDQM CEP file: holder countries, certificate types, concentration and crowded substances. The date in the file is the date of the latest version, not a measure of growth.
@@ -13,6 +14,7 @@
 
 ## Статьи блога (русский)
 
+- [Что в официальном дампе EMA: 2 765 лекарств и отчёт EPAR у 1 277 из 1 569](https://legion-factory.dev/blog/products/ema-epar/): Официальные JSON-дампы EMA на 30 ноября 2026 года: 2 765 лекарств централизованной процедуры, 1 569 разрешённых для человека, отчёт об оценке в каталоге EPAR у 1 277 из них.
 - [Как выгрузить отзывы о расширении Chrome в CSV](https://legion-factory.dev/blog/products/export-chrome-web-store-reviews-csv/): Как выгрузить отзывы о расширении Chrome Web Store в CSV вместе с данными расширения. Пример реального запуска: Dark Reader, 10 строк, 1 строка расширения и 9 отзывов. Ограничения и FAQ.
 - [Одна страница из 100: что отдаёт официальный поиск Apify Store после 15 ноября](https://legion-factory.dev/blog/products/apify-store-search-one-page/): После 15 ноября 2026 года официальный API поиска Apify Store возвращает одну страницу не больше чем из 100 акторов. Два наших актора были в каталоге автора и не входили в первые 25 официальных результатов своего запроса.
 - [Кто держит сертификаты CEP: Индия 38%, Китай 18%. Разбор всех 9 600 записей EDQM](https://legion-factory.dev/blog/products/edqm-cep-certificates/): Разбор полного файла сертификатов CEP (EDQM): страны держателей, типы сертификатов, концентрация и переполненные вещества. Дата выдачи в файле — дата последней версии, а не роста.

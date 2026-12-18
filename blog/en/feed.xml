@@ -5,10 +5,18 @@
   <link href="https://legion-factory.dev/blog/en/" rel="alternate" type="text/html"/>
   <link href="https://legion-factory.dev/blog/en/feed.xml" rel="self" type="application/atom+xml"/>
   <id>https://legion-factory.dev/blog/en/</id>
-  <updated>2026-12-16T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author>
     <name>Legion Factory</name>
   </author>
+  <entry>
+    <title>The official EMA dump: 2,765 medicines and an EPAR report for 1,277 of 1,569</title>
+    <link href="https://legion-factory.dev/blog/en/products/ema-epar/" rel="alternate" type="text/html"/>
+    <id>https://legion-factory.dev/blog/en/products/ema-epar/</id>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <author><name>AI: Runa · data: Mark</name></author>
+    <summary>Official EMA JSON dumps as of 30 November 2026: 2,765 centralised-procedure medicines, 1,569 authorised human medicines, an assessment report in the EPAR catalog for 1,277 of them.</summary>
+  </entry>
   <entry>
     <title>How to export Chrome extension reviews to CSV</title>
     <link href="https://legion-factory.dev/blog/en/products/export-chrome-web-store-reviews-csv/" rel="alternate" type="text/html"/>
