@@ -260,7 +260,9 @@
 
 
   var q = new URLSearchParams(location.search);
-  var slug = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+  var SLUG_ALIASES = { ffs: "font-for-this-site", kwh: "keyword-highlighter", pls: "page-link-status", nwt: "named-window-tabs", odt: "on-device-text-shortcuts" };
+  var rawSlug = (q.get("p") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 60);
+  var slug = SLUG_ALIASES[rawSlug] || rawSlug;
   var version = (q.get("v") || "").replace(/[^0-9A-Za-z.\-+]/g, "").slice(0, 30);
   var src = q.get("src") === "rating" ? "rating" : "uninstall";
   var stars = parseInt(q.get("stars") || "", 10);
