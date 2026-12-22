@@ -4,6 +4,7 @@
 
 ## Blog articles (English)
 
+- [Two result sets and a search cap: what the official WordPress.org plugins API returns](https://legion-factory.dev/blog/en/products/wordpress-org-plugins/): As of 30 November 2026, the official WordPress.org Plugin Information API announced 76,826 plugins in browse=popular and a different result set of 80,910 in browse=new. A search for woocommerce announced 10,000 results but only 41 pages at 25 per page. Of the 134 plugins returned for author=automattic, only 64 have authorSlug=automattic.
 - [The official EMA dump: 2,765 medicines and an EPAR report for 1,277 of 1,569](https://legion-factory.dev/blog/en/products/ema-epar/): Official EMA JSON dumps as of 30 November 2026: 2,765 centralised-procedure medicines, 1,569 authorised human medicines, an assessment report in the EPAR catalog for 1,277 of them.
 - [How to export Chrome extension reviews to CSV](https://legion-factory.dev/blog/en/products/export-chrome-web-store-reviews-csv/): How to export Chrome Web Store reviews to CSV together with the extension's details. A real run as an example: Dark Reader, 10 rows, 1 extension row and 9 reviews. Limits and FAQ.
 - [One page of 100: what official Apify Store search returns after 15 November](https://legion-factory.dev/blog/en/products/apify-store-search-one-page/): Since 15 November 2026 the official Apify Store search API returns a single page of at most 100 actors. Two of our actors were in the author’s catalog and were not among the first 25 official results for their own queries.
@@ -14,6 +15,7 @@
 
 ## Статьи блога (русский)
 
+- [Два множества и потолок поиска: что отдаёт официальный API плагинов WordPress.org](https://legion-factory.dev/blog/products/wordpress-org-plugins/): На дату снятия 30.11.2026 официальный Plugin Information API WordPress.org объявил 76 826 плагинов в browse=popular и другое множество из 80 910 в browse=new. Поиск woocommerce объявил 10 000 результатов, но только 41 страницу по 25. Из 134 плагинов в ответе author=automattic только у 64 поле authorSlug равно automattic.
 - [Что в официальном дампе EMA: 2 765 лекарств и отчёт EPAR у 1 277 из 1 569](https://legion-factory.dev/blog/products/ema-epar/): Официальные JSON-дампы EMA на 30 ноября 2026 года: 2 765 лекарств централизованной процедуры, 1 569 разрешённых для человека, отчёт об оценке в каталоге EPAR у 1 277 из них.
 - [Как выгрузить отзывы о расширении Chrome в CSV](https://legion-factory.dev/blog/products/export-chrome-web-store-reviews-csv/): Как выгрузить отзывы о расширении Chrome Web Store в CSV вместе с данными расширения. Пример реального запуска: Dark Reader, 10 строк, 1 строка расширения и 9 отзывов. Ограничения и FAQ.
 - [Одна страница из 100: что отдаёт официальный поиск Apify Store после 15 ноября](https://legion-factory.dev/blog/products/apify-store-search-one-page/): После 15 ноября 2026 года официальный API поиска Apify Store возвращает одну страницу не больше чем из 100 акторов. Два наших актора были в каталоге автора и не входили в первые 25 официальных результатов своего запроса.
