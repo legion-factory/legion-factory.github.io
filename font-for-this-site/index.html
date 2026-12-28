@@ -19,11 +19,22 @@
       "description": "Website font changer: change the font per site. Custom font for readability, plus size and spacing, on as many sites as you want.",
       "image": "https://legion-factory.dev/assets/font-for-this-site-128.png",
       "installUrl": "https://chromewebstore.google.com/detail/font-for-this-site/lcjgfinemifhbmbhaenijakpeakkbihh",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free to use with no site limit. Per-site font family, size, weight, line-height, and instant toggle across Chrome, Edge, and Firefox."
+        },
+        {
+          "@type": "Offer",
+          "name": "Font For This Site Pro",
+          "price": "12",
+          "priceCurrency": "USD",
+          "description": "One-time lifetime license in USD, no subscription. Local custom font file upload, rule sync and export/import backup, one-click presets, global mode with exclusions, and license key activation."
+        }
+      ],
       "author": {
         "@type": "Organization",
         "name": "Legion Labs",
@@ -56,7 +67,7 @@
           "name": "Are my font settings saved for each site after I restart the browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each site gets its own saved rule, and the rules stay in place after a page reload and after you restart the browser. A rule belongs to one origin (the scheme, host and port), so https://example.com and http://example.com are separate sites. There is no limit on how many sites you can save. The rules are stored only in this browser and are not synced to your other devices."
+            "text": "Yes. Each site gets its own saved rule, and the rules stay in place after a page reload and after you restart the browser. A rule belongs to one origin (the scheme, host and port), so https://example.com and http://example.com are separate sites. There is no limit on how many sites you can save. On the Free tier, the rules are stored only in this browser and are not synced to your other devices. Pro adds rule sync and export/import backup across browsers and devices."
           }
         },
         {
@@ -64,7 +75,7 @@
           "name": "Can I change the text size and line spacing, or only the font?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can change all three. The popup has a Text size control (from 50% to 200%) and a Line spacing control, and each of them works together with a custom font or on its own, so you can make a site easier to read while it keeps its own font. By default, text size changes only the text: photos, icons, videos and embedded frames keep their size. If a page layout breaks, Settings has an optional \"Zoom whole page instead of text only\" mode, which is off by default. The extension does not change font weight, italics, letter spacing or text color."
+            "text": "You can change font family, size, weight, and line-height. The popup has a Text size control (from 50% to 200%) and a Line spacing control, and each of them works together with a custom font or on its own, so you can make a site easier to read while it keeps its own font. By default, text size changes only the text: photos, icons, videos and embedded frames keep their size. If a page layout breaks, Settings has an optional \"Zoom whole page instead of text only\" mode, which is off by default. Italics, letter spacing and text color stay as the site set them."
           }
         },
         {
@@ -88,7 +99,7 @@
           "name": "Which fonts can I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fonts that are already installed on your computer. The popup suggests them in its font list, and you can also type a font name or a comma-separated list of up to 16 fallback fonts. The extension does not provide, download or install fonts, so if you want a special font, for example one that is easier to read with dyslexia, install it on your computer first and then choose it here. If a typed font is not installed, the browser uses its usual fallback font."
+            "text": "On the Free tier, fonts that are already installed on your computer. The popup suggests them in its font list, and you can also type a font name or a comma-separated list of up to 16 fallback fonts. The Free tier does not provide, download or install fonts, so if you want a special font, for example one that is easier to read with dyslexia, install it on your computer first and then choose it here. If a typed font is not installed, the browser uses its usual fallback font. Pro adds local custom font file upload (.woff2, .ttf, .otf)."
           }
         },
         {
@@ -104,7 +115,15 @@
           "name": "Does Font For This Site collect or send my browsing data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. There is no account, no analytics and no remote code. Your saved sites and font choices stay in the extension's local storage in this browser and are never sent to a server or synced. The extension is not given access to websites when it is installed; it asks for access to one site when you first change that site. Details are in the privacy policy."
+            "text": "No. There is no account, no analytics and no remote code. Your saved sites and font choices stay in the extension's local storage in this browser. The extension is not given access to websites when it is installed; it asks for access to one site when you first change that site. If you activate Pro, only the license key itself is sent to the validation server; webpage contents, browsing history, and personal browsing data are never collected or transmitted. Details are in the privacy policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Free and Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free is $0 and includes unlimited sites, per-site font family, size, weight, line-height, and instant toggle across Chrome, Edge, and Firefox. Pro is a $12 USD one-time lifetime license with no subscription. Pro adds local custom font file upload (.woff2, .ttf, .otf), rule sync and export/import backup across browsers and devices, one-click presets such as Reading and Code, global mode for all sites except an exclusion list, and license key activation. After purchase, the license key is emailed to the buyer and entered in Options → Pro inside the extension. Payment is processed by our Merchant of Record. Pro checkout is being finalized and is coming shortly."
           }
         }
       ]
@@ -120,9 +139,9 @@
 <section class="hero"><p class="prompt">$ legion extension font-for-this-site</p>
 <div class="product-head"><img src="/assets/font-for-this-site-128.png" width="72" height="72" alt="Font For This Site icon"><h1>Font Changer - Font For This Site</h1></div>
 <p class="lead">A website font changer: choose your own font for one website at a time, and adjust text size and line spacing, without changing any other site or your browser's default fonts.</p>
-<p>Font For This Site is a free browser extension for Chrome, Edge and Firefox. Pick a font already installed on your computer for the site you are on, and the page switches to it right away. Each site keeps its own setting, there is no limit on how many sites you save, and everything stays in your browser. <span class="tag">Version 0.1.14</span></p>
+<p>Font For This Site is a browser extension for Chrome, Edge and Firefox. The Free tier is $0: pick a font for the site you are on, and the page switches to it right away. Each site keeps its own setting, there is no limit on how many sites you save, and Free settings stay in your browser. An optional <a href="#pricing">Font For This Site Pro</a> license is $12 one-time. <span class="tag">Version 0.1.14</span></p>
 <p><a class="install" href="https://chromewebstore.google.com/detail/font-for-this-site/lcjgfinemifhbmbhaenijakpeakkbihh?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Chrome — Chrome Web Store</a> <a class="install" href="https://microsoftedge.microsoft.com/addons/detail/ojflaldoadmkcdfhdaeclldndhpeoilh?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Edge — Microsoft Edge Add-ons</a> <a class="install" href="https://addons.mozilla.org/firefox/addon/font-for-this-site-legion/?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Firefox — Firefox Add-ons</a></p>
-<p><a href="/font-for-this-site/privacy.html">Privacy policy</a> · <a href="#faq">FAQ</a></p></section>
+<p><a href="/font-for-this-site/privacy.html">Privacy policy</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></p></section>
 
 <h2 id="how">How to change the font on one website</h2>
 <ol>
@@ -135,14 +154,44 @@
 <h2 id="features">What it does</h2>
 <ul>
 <li>A custom font for each site, with no limit on the number of sites; the setting survives reloads and browser restarts.</li>
-<li>Text size from 50% to 200% and line spacing, together with the font or on their own. Text only is scaled unless whole-page zoom is turned on.</li>
+<li>Per-site font family, size, weight, and line-height, together or on their own. Text size from 50% to 200%. Text only is scaled unless whole-page zoom is turned on.</li>
 <li>Compare with original: a popup button or the Alt+Shift+O shortcut temporarily shows the site with its own font, text size and line spacing, and brings your choice back.</li>
 <li>Code and inline code keep their monospace font; common icon fonts, SVG graphics and math formulas stay unchanged.</li>
 <li>Works inside open shadow DOM and same-origin frames, and overrides styles marked <code>!important</code> and inline font settings.</li>
 <li>Settings lists every saved site so you can edit, turn off or delete it.</li>
 <li>Light and dark themes, and the interface in 22 languages.</li>
-<li>Local only: no account, no analytics, no remote code.</li>
+<li>Free settings stay local: no account, no analytics, no remote code. Pro license activation sends only the license key to the validation server.</li>
 </ul>
+
+<h2 id="pricing">Free vs Pro</h2>
+<p>Font For This Site is free to use, with no site limit. Pro is an optional one-time upgrade.</p>
+<div class="pricing">
+<div class="card">
+<h3>Free</h3>
+<p class="price-line">$0</p>
+<ul>
+<li>Unlimited sites (no site limit)</li>
+<li>Per-site font family, size, weight, and line-height</li>
+<li>Instant toggle across Chrome, Edge, and Firefox</li>
+</ul>
+</div>
+<div class="card">
+<h3>Pro</h3>
+<p class="price-line">$12 one-time</p>
+<p>Lifetime license, USD, no subscription.</p>
+<ol>
+<li>Local custom font file upload (<code>.woff2</code>, <code>.ttf</code>, <code>.otf</code>)</li>
+<li>Rule sync and export/import backup across browsers and devices</li>
+<li>One-click presets (for example Reading and Code)</li>
+<li>Global mode “all sites except…” (default font plus an exclusion list)</li>
+<li>License key activation</li>
+</ol>
+</div>
+</div>
+<div class="note">
+<p><b>Delivery &amp; Activation.</b> After purchase, a license key is emailed to the buyer and entered in <b>Options → Pro</b> inside the browser extension (Chrome, Edge, and Firefox). Payment is processed by our Merchant of Record. Pro checkout is being finalized and is coming shortly.</p>
+</div>
+<p class="policy-links"><a href="/terms.html">Terms of Service</a> · <a href="/font-for-this-site/privacy.html">Privacy Policy</a> · <a href="/refund.html">Refund Policy</a></p>
 
 <h2 id="faq">FAQ</h2>
 <div class="faq">
@@ -151,19 +200,21 @@
 <h3>Does Font For This Site work in Chrome, Edge, and Firefox?</h3>
 <p>Yes. Font For This Site is available for Google Chrome (version 119 or newer) in the Chrome Web Store, for Microsoft Edge in Edge Add-ons, and for Mozilla Firefox (version 140 or newer) on Firefox Add-ons. The features are the same in all three browsers.</p>
 <h3>Are my font settings saved for each site after I restart the browser?</h3>
-<p>Yes. Each site gets its own saved rule, and the rules stay in place after a page reload and after you restart the browser. A rule belongs to one origin (the scheme, host and port), so https://example.com and http://example.com are separate sites. There is no limit on how many sites you can save. The rules are stored only in this browser and are not synced to your other devices.</p>
+<p>Yes. Each site gets its own saved rule, and the rules stay in place after a page reload and after you restart the browser. A rule belongs to one origin (the scheme, host and port), so https://example.com and http://example.com are separate sites. There is no limit on how many sites you can save. On the Free tier, the rules are stored only in this browser and are not synced to your other devices. Pro adds rule sync and export/import backup across browsers and devices.</p>
 <h3>Can I change the text size and line spacing, or only the font?</h3>
-<p>You can change all three. The popup has a Text size control (from 50% to 200%) and a Line spacing control, and each of them works together with a custom font or on its own, so you can make a site easier to read while it keeps its own font. By default, text size changes only the text: photos, icons, videos and embedded frames keep their size. If a page layout breaks, Settings has an optional "Zoom whole page instead of text only" mode, which is off by default. The extension does not change font weight, italics, letter spacing or text color.</p>
+<p>You can change font family, size, weight, and line-height. The popup has a Text size control (from 50% to 200%) and a Line spacing control, and each of them works together with a custom font or on its own, so you can make a site easier to read while it keeps its own font. By default, text size changes only the text: photos, icons, videos and embedded frames keep their size. If a page layout breaks, Settings has an optional "Zoom whole page instead of text only" mode, which is off by default. Italics, letter spacing and text color stay as the site set them.</p>
 <h3>How do I reset a website back to its original font?</h3>
 <p>Open the site, click the extension icon and press Reset site. The saved rule is deleted and the page goes back to its original styling. You can also delete a site in Settings, which lists every saved site with its font, text size and line spacing. If you only want to pause your choice, turn the site off in Settings: the rule is kept but not applied, and you can turn it back on later.</p>
 <h3>Can I compare my font with the original without losing my settings?</h3>
 <p>Yes. The Compare with original button in the popup, or the keyboard shortcut Alt+Shift+O (you can change it in the browser's extension shortcut settings), shows the page with the site's own font, text size and line spacing. Press it again to bring your choice back. Nothing is saved or deleted, and reloading the page also returns to your chosen style.</p>
 <h3>Which fonts can I use?</h3>
-<p>Fonts that are already installed on your computer. The popup suggests them in its font list, and you can also type a font name or a comma-separated list of up to 16 fallback fonts. The extension does not provide, download or install fonts, so if you want a special font, for example one that is easier to read with dyslexia, install it on your computer first and then choose it here. If a typed font is not installed, the browser uses its usual fallback font.</p>
+<p>On the Free tier, fonts that are already installed on your computer. The popup suggests them in its font list, and you can also type a font name or a comma-separated list of up to 16 fallback fonts. The Free tier does not provide, download or install fonts, so if you want a special font, for example one that is easier to read with dyslexia, install it on your computer first and then choose it here. If a typed font is not installed, the browser uses its usual fallback font. Pro adds local custom font file upload (.woff2, .ttf, .otf).</p>
 <h3>Does Font For This Site change code blocks, icons, or the browser's default fonts?</h3>
 <p>Code blocks and inline code keep their monospace font, and common icon fonts, SVG graphics and math formulas are left alone. Icon protection uses a built-in list, so an uncommon icon font may still change. The extension only restyles the sites you turn on and does not change the browser's global font settings. Browser internal pages, PDF documents and extension store pages cannot be restyled.</p>
 <h3>Does Font For This Site collect or send my browsing data?</h3>
-<p>No. There is no account, no analytics and no remote code. Your saved sites and font choices stay in the extension's local storage in this browser and are never sent to a server or synced. The extension is not given access to websites when it is installed; it asks for access to one site when you first change that site. Details are in the privacy policy.</p>
+<p>No. There is no account, no analytics and no remote code. Your saved sites and font choices stay in the extension's local storage in this browser. The extension is not given access to websites when it is installed; it asks for access to one site when you first change that site. If you activate Pro, only the license key itself is sent to the validation server; webpage contents, browsing history, and personal browsing data are never collected or transmitted. Details are in the privacy policy.</p>
+<h3>What is the difference between Free and Pro?</h3>
+<p>Free is $0 and includes unlimited sites, per-site font family, size, weight, line-height, and instant toggle across Chrome, Edge, and Firefox. Pro is a $12 USD one-time lifetime license with no subscription. Pro adds local custom font file upload (.woff2, .ttf, .otf), rule sync and export/import backup across browsers and devices, one-click presets such as Reading and Code, global mode for all sites except an exclusion list, and license key activation. After purchase, the license key is emailed to the buyer and entered in Options → Pro inside the extension. Payment is processed by our Merchant of Record. Pro checkout is being finalized and is coming shortly.</p>
 </div>
 
 <h2 id="release-notes">Release notes</h2>
@@ -176,5 +227,5 @@
 </ul>
 <p><a class="install" href="https://chromewebstore.google.com/detail/font-for-this-site/lcjgfinemifhbmbhaenijakpeakkbihh?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Chrome — Chrome Web Store</a> <a class="install" href="https://microsoftedge.microsoft.com/addons/detail/ojflaldoadmkcdfhdaeclldndhpeoilh?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Edge — Microsoft Edge Add-ons</a> <a class="install" href="https://addons.mozilla.org/firefox/addon/font-for-this-site-legion/?utm_source=legion-factory.dev&amp;utm_medium=product_page&amp;utm_campaign=ffs">Add to Firefox — Firefox Add-ons</a></p>
 </main>
-<footer><div class="w">© 2026 Legion Labs · Yerevan, Armenia · <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a><br><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a></div></footer>
+<footer><div class="w">© 2026 Legion Labs · Yerevan, Armenia · <a href="mailto:ppo.viktorov.aa@gmail.com">ppo.viktorov.aa@gmail.com</a><br><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/refund.html">Refund Policy</a></div></footer>
 </body></html>
