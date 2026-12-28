@@ -52,10 +52,11 @@
   .reason input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: none; }
   label.field { display: block; font-weight: 600; margin: 0 0 6px; }
   .opt { font-weight: 400; color: var(--muted); font-size: 14px; }
-  textarea, input[type=email] { width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  textarea, input[type=email], input[type=text] { width: 100%; font: inherit; color: var(--text); background: var(--bg);
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   textarea { min-height: 96px; resize: vertical; }
   .group { margin-bottom: 16px; }
+  .group.followup textarea, .group.followup input[type=text] { border-color: var(--accent); }
   .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
@@ -112,7 +113,12 @@
         <div id="reasons"></div>
       </fieldset>
 
-      <div class="group">
+      <div class="group" id="siteGroup" hidden>
+        <label class="field" for="site"><span id="siteLabel"></span> <span class="opt" id="optionalSite"></span></label>
+        <input type="text" id="site" name="site" maxlength="500" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="group" id="messageGroup">
         <label class="field" for="message"><span id="messageLabel"></span> <span class="opt" id="optional1"></span></label>
         <textarea id="message" name="message" maxlength="2000"></textarea>
       </div>
@@ -238,6 +244,10 @@
       ],
       reasonsLegend: "What happened?",
       message: "Anything else you’d like to tell us?",
+      messagePlaceholder: "Anything else you’d like to tell us?",
+      site: "Which site didn't work?",
+      sitePlaceholder: "Which site didn't work?",
+      featurePrompt: "Which feature was missing?",
       email: "Your e-mail, if you’d like a reply",
       optional: "(optional)",
       emailHint: "We’ll only use it to answer you.",
@@ -286,6 +296,10 @@
       ],
       reasonsLegend: "Что случилось?",
       message: "Хотите что-то добавить?",
+      messagePlaceholder: "Хотите что-то добавить?",
+      site: "На каком сайте не сработало?",
+      sitePlaceholder: "На каком сайте не сработало?",
+      featurePrompt: "Какой функции не хватило?",
       email: "Ваша почта, если хотите получить ответ",
       optional: "(необязательно)",
       emailHint: "Мы используем её только для ответа вам.",
@@ -362,6 +376,94 @@
   }
   function fill(s) { return String(s || "").replace(/\{p\}/g, productLabel); }
 
+  function selectedReasons() {
+    var reasons = [];
+    document.querySelectorAll("#reasons input:checked").forEach(function (i) { reasons.push(i.value); });
+    return reasons;
+  }
+
+  function reasonSpec(id) {
+    if (!(serverForm && Array.isArray(serverForm.reasons))) return null;
+    for (var i = 0; i < serverForm.reasons.length; i++) {
+      var r = serverForm.reasons[i];
+      if (r && String(r.id) === id) return r;
+    }
+    return null;
+  }
+
+  function fallbackFollowup(id, kind) {
+    var t = T[lang] || T.en;
+    if (id === "not_working") return kind === "placeholder" ? t.sitePlaceholder : t.site;
+    if (id === "missing_feature") return t.featurePrompt;
+    return "";
+  }
+
+  function followupText(id, kind) {
+    var spec = reasonSpec(id);
+    var fromReason = spec ? pick(kind === "placeholder" ? spec.placeholder : spec.prompt) : "";
+    if (fromReason) return fromReason;
+    var ph = serverForm && serverForm.message && serverForm.message.placeholders;
+    var fromMap = ph ? pick(ph[id]) : "";
+    if (fromMap) return fromMap;
+    if (id === "not_working" && serverForm && serverForm.site) {
+      var fromSite = pick(kind === "placeholder" ? serverForm.site.placeholder : serverForm.site.label);
+      if (fromSite) return fromSite;
+    }
+    return fallbackFollowup(id, kind);
+  }
+
+  function siteConfig() {
+    var cfg = serverForm && serverForm.site;
+    if (cfg && cfg.enabled === false) return null;
+    var max = cfg && typeof cfg.max === "number" && cfg.max > 0 ? cfg.max : 500;
+    return {
+      when_reason: (cfg && cfg.when_reason) || "not_working",
+      max: Math.min(max, 500),
+      optional: !cfg || cfg.optional !== false,
+      label: (cfg && pick(cfg.label)) || followupText("not_working", "prompt") || T[lang].site,
+      placeholder: (cfg && pick(cfg.placeholder)) || followupText("not_working", "placeholder") || T[lang].sitePlaceholder
+    };
+  }
+
+  function defaultMessagePlaceholder() {
+    var fromServer = serverForm && serverForm.message ? pick(serverForm.message.placeholder) : "";
+    return fromServer || T[lang].messagePlaceholder || "";
+  }
+
+  function messageFollowupId(selected, showSite) {
+    // missing_feature owns the comment. not_working uses the site field when it is shown,
+    // and falls back to the comment when that field is unavailable.
+    if (selected.indexOf("missing_feature") >= 0) return "missing_feature";
+    if (!showSite && selected.indexOf("not_working") >= 0) return "not_working";
+    for (var i = 0; i < selected.length; i++) {
+      if (selected[i] === "not_working") continue;
+      if (followupText(selected[i], "prompt") || followupText(selected[i], "placeholder")) return selected[i];
+    }
+    return "";
+  }
+
+  function syncFollowup() {
+    var t = T[lang];
+    var selected = selectedReasons();
+    var site = siteConfig();
+    var showSite = !!(site && selected.indexOf(site.when_reason) >= 0);
+    var siteGroup = $("siteGroup");
+    var siteInput = $("site");
+    siteGroup.hidden = !showSite;
+    siteInput.disabled = !showSite;
+    siteInput.maxLength = site ? site.max : 500;
+    $("siteLabel").textContent = site ? site.label : t.site;
+    $("optionalSite").textContent = (!site || site.optional) ? t.optional : "";
+    siteInput.placeholder = site ? site.placeholder : t.sitePlaceholder;
+    siteGroup.classList.toggle("followup", showSite);
+
+    var followId = messageFollowupId(selected, showSite);
+    var prompt = followId ? followupText(followId, "prompt") : "";
+    var placeholder = followId ? (followupText(followId, "placeholder") || prompt) : defaultMessagePlaceholder();
+    $("message").placeholder = placeholder;
+    $("messageGroup").classList.toggle("followup", !!prompt);
+  }
+
   function currentReasons() {
     var t = T[lang];
     if (serverForm && Array.isArray(serverForm.reasons) && serverForm.reasons.length) {
@@ -421,6 +523,7 @@
     if (emailGroup) emailGroup.hidden = !!(serverForm && serverForm.email && serverForm.email.enabled === false);
     $("optional1").textContent = t.optional; $("optional2").textContent = t.optional;
     $("emailHint").textContent = t.emailHint;
+    syncFollowup();
     $("sendBtn").textContent = t.send;
     $("thanksTitle").textContent = t.thanksTitle;
     $("thanksText").textContent = t.thanksText;
@@ -452,6 +555,7 @@
   }
   try { var st = localStorage.getItem("legion-theme"); if (st === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
 
+  $("reasons").addEventListener("change", function () { syncFollowup(); });
   $("langBtn").addEventListener("click", function () { lang = lang === "ru" ? "en" : "ru"; setStatus(""); render(); });
   $("themeBtn").addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
@@ -466,8 +570,7 @@
   }
 
   function collect() {
-    var reasons = [];
-    document.querySelectorAll("#reasons input:checked").forEach(function (i) { reasons.push(i.value); });
+    var reasons = selectedReasons();
     var d = {
       product: slug,
       src: src,
@@ -481,6 +584,11 @@
       elapsed_ms: Math.max(0, Date.now() - LOADED_AT)
     };
     if (serverForm && serverForm.form_version !== undefined && serverForm.form_version !== null) d.form_version = serverForm.form_version;
+    var site = siteConfig();
+    if (site && !$("siteGroup").hidden) {
+      var siteVal = $("site").value.trim().slice(0, site.max);
+      if (siteVal) d.site = siteVal;
+    }
     return d;
   }
 
@@ -488,7 +596,7 @@
     var labels = {};
     currentReasons().forEach(function (r) { labels[r[0]] = r[1]; });
     var subject = "[feedback] " + (d.product || "extension") + (d.version ? " " + d.version : "") + " (" + d.src + (d.stars ? ", " + d.stars + "★" : "") + ")";
-    var body = "Reasons: " + d.reasons.map(function (r) { return labels[r] || r; }).join("; ") + "\n\n" + d.message + "\n\n" + (d.email ? "Reply to: " + d.email : "");
+    var body = "Reasons: " + d.reasons.map(function (r) { return labels[r] || r; }).join("; ") + (d.site ? "\nSite: " + d.site : "") + "\n\n" + d.message + "\n\n" + (d.email ? "Reply to: " + d.email : "");
     return "mailto:" + CONTACT + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
